@@ -1,7 +1,8 @@
 /* Pocong stage: fixed corner, ignores pointer events so it never blocks controls.
    --proximity (0..1) will be set by pocong.js in a later task. */
 .stage {
-  --proximity: 0;
+  --proximity: 0; /* stepped position, set by main.js from hopPose() */
+  --lift: 0;      /* height of the current leap */
   position: fixed;
   right: 0;
   bottom: 0;
@@ -9,7 +10,7 @@
   pointer-events: none;
   z-index: 1;
   transform-origin: bottom right;
-  transform: translate(calc(var(--proximity) * -30vw), calc(var(--proximity) * -10vh))
+  transform: translate(calc(var(--proximity) * -30vw), calc(var(--proximity) * -10vh - var(--lift) * 1.6rem))
     scale(calc(1 + var(--proximity) * 1.5));
   filter: drop-shadow(0 0 12px rgba(236, 230, 214, 0.18));
 }
@@ -18,21 +19,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-/* Small hop while the pocong is closing in. Off under reduced motion (see motion.css). */
-.stage[data-moving="approach"] .pocong {
-  animation: hop 1.1s ease-in-out infinite;
-}
-
-@keyframes hop {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-5%);
-  }
 }
 
 /* Jump-scare overlay: one short fade and zoom (about 1.4 s), no flashing. */
