@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" role="img" aria-label="Wajah pocong">
+  <title>Wajah pocong</title>
+  <!-- Original artwork (MIT, same as the repo). Close-up used only by the arrival scare. -->
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9c947d"/>
+      <stop offset=".5" stop-color="#e0d9c4"/>
+      <stop offset="1" stop-color="#8a826c"/>
+    </linearGradient>
+    <radialGradient id="void" cx=".5" cy=".45" r=".6">
+      <stop offset="0" stop-color="#2c2820"/>
+      <stop offset="1" stop-color="#070605"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffe9b0" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- shroud around the head and shoulders -->
+  <path d="M100 40 C142 40 168 70 168 112 C168 148 152 172 144 194 L168 258 L32 258 L56 194 C48 172 32 148 32 112 C32 70 58 40 100 40 Z"
+        fill="url(#cloth)" stroke="#4d4837" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 60 C96 120 104 200 100 256" fill="none" stroke="#4d4837" stroke-width="2" opacity=".35"/>
+  <path d="M52 200 C46 226 44 244 40 256" fill="none" stroke="#4d4837" stroke-width="2" opacity=".35"/>
+  <path d="M148 200 C154 226 156 244 160 256" fill="none" stroke="#4d4837" stroke-width="2" opacity=".35"/>
+  <ellipse cx="62" cy="214" rx="14" ry="26" fill="#4a3a22" opacity=".3"/>
+
+  <!-- head knot with a loose end -->
+  <path d="M66 46 Q100 8 134 46 Q120 58 100 50 Q80 58 66 46 Z" fill="#cfc7b0" stroke="#4d4837" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M126 44 Q154 38 160 66" fill="none" stroke="#4d4837" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- hollow face -->
+  <ellipse cx="100" cy="112" rx="50" ry="64" fill="url(#void)" stroke="#4d4837" stroke-width="2"/>
+  <path d="M70 70 L78 92 M130 74 L122 96 M96 62 L98 80" stroke="#6d6552" stroke-width="1.2" opacity=".6" fill="none"/>
+
+  <!-- eyes -->
+  <circle cx="78" cy="106" r="24" fill="url(#glow)" opacity=".45"/>
+  <circle cx="124" cy="110" r="24" fill="url(#glow)" opacity=".45"/>
+  <ellipse cx="78" cy="102" rx="15" ry="23" transform="rotate(8 78 102)" fill="#000"/>
+  <ellipse cx="124" cy="106" rx="15" ry="23" transform="rotate(-8 124 106)" fill="#000"/>
+  <circle cx="80" cy="110" r="3.6" fill="#fff4cf"/>
+  <circle cx="122" cy="114" r="3.6" fill="#fff4cf"/>
+
+  <!-- nose and mouth -->
+  <path d="M94 134 L96 144 M106 134 L104 144" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="100" cy="170" rx="13" ry="26" fill="#000"/>
+  <path d="M88 150 Q100 144 112 150" fill="none" stroke="#6d6552" stroke-width="1.5" opacity=".5"/>
+
+  <!-- neck tie -->
+  <path d="M52 192 Q100 214 148 192" fill="none" stroke="#4d4837" stroke-width="9" stroke-linecap="round"/>
+  <path d="M142 196 Q170 212 164 240" fill="none" stroke="#4d4837" stroke-width="5" stroke-linecap="round"/>
+</svg>
