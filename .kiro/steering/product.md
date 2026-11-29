@@ -38,6 +38,7 @@ Out of scope for this submission (do not expand unless the owner asks):
 
 - Costume first: the pocong and a dark Indonesian-horror atmosphere should be obvious in the first seconds
 - Spooky typography and palette, but text and timer digits must stay readable
+- Blood is allowed as a stylized backdrop (dark drips and stains, static, behind content). No gore, wounds, or figures
 - Motion is smooth; the approach is gradual, not a constant strobe
 - The jump-scare is a short sting, not a long shock video
 - Respect `prefers-reduced-motion`: reduce or skip violent motion, still communicate state in text

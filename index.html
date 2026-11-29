@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Timer Pomodoro bertema pocong. Selama fokus, pergi dari halaman dan pocong melompat mendekat." />
+    <meta name="description" content="Timer Pomodoro bertema pocong. Pergi dari halaman saat fokus, dan dia datang." />
     <title>Pocong Pomodoro</title>
     <link rel="icon" href="src/assets/pocong.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="src/css/base.css" />
@@ -17,19 +17,14 @@
 
     <main class="app">
       <header class="app__header">
-        <p class="app__eyebrow">
-          <img class="app__flower" src="src/assets/kamboja.svg" alt="" width="18" height="18" />
-          Malam Jumat Kliwon
-          <img class="app__flower" src="src/assets/kamboja.svg" alt="" width="18" height="18" />
-        </p>
         <h1 class="app__title">Pocong Pomodoro</h1>
-        <p class="app__tagline">Selama kamu fokus, pocong menunggu di sudut. Pergi dari halaman ini, dan dia melompat mendekat.</p>
+        <p class="app__tagline">Tetap di halaman, atau dia datang.</p>
       </header>
 
       <section class="timer" id="timer" aria-labelledby="phase-label">
         <p class="timer__phase" id="phase-label">Fokus</p>
         <p class="timer__digits" id="digits" role="timer" aria-live="off">25:00</p>
-        <p class="timer__status" id="status" role="status">Tulis niatmu, lalu tekan Mulai.</p>
+        <p class="timer__status" id="status" role="status">Tekan Mulai.</p>
 
         <div class="interrupt" id="interrupt" role="group" aria-labelledby="interrupt-text" hidden>
           <p class="interrupt__text" id="interrupt-text"></p>
@@ -59,9 +54,9 @@
           <span class="phases__item" data-phase="longBreak">Istirahat panjang</span>
         </nav>
         <section class="ties" aria-labelledby="ties-title">
-          <div class="ties__head">
-            <h2 class="ties__title" id="ties-title">Tali pocong</h2>
-            <p class="ties__caption" id="ties-caption">Fokus yang berhasil melepas satu ikatan.</p>
+          <div class="visually-hidden">
+            <h2 id="ties-title">Tali pocong</h2>
+            <p id="ties-caption">Fokus yang berhasil melepas satu ikatan.</p>
           </div>
           <ol class="ties__list" id="ties">
             <li class="ties__item"><span class="ties__knot" aria-hidden="true"></span><span class="ties__name">Kepala</span><span class="visually-hidden ties__state"></span></li>
@@ -93,9 +88,7 @@
         <button type="button" class="btn btn--small btn--ghost" id="btn-settings-close">Tutup</button>
       </div>
       <form class="settings__form" id="settings-form" novalidate>
-        <p class="settings__note">
-          Angka 25 menit adalah kebiasaan, bukan hasil penelitian. Pilih ritme yang cocok untukmu.
-        </p>
+        <p class="settings__note">25 menit hanya kebiasaan, bukan angka ajaib.</p>
         <div class="settings__presets" id="presets" role="group" aria-label="Preset durasi"></div>
         <label class="field">
           <span>Fokus (menit)</span>
@@ -123,7 +116,7 @@
 
     <div class="scare" id="scare" role="alert" hidden>
       <img class="scare__pocong" src="src/assets/pocong-face.svg" alt="" width="200" height="260" />
-      <p class="scare__text">Dia sudah sampai.<br />Sesi terganggu.</p>
+      <p class="scare__text">Dia sampai.</p>
     </div>
 
     <script type="module" src="src/js/main.js"></script>

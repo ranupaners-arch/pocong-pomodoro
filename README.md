@@ -153,7 +153,7 @@ Leftover Kiro credits after the hackathon stay in the Kiro account until they ex
 
 ## Assets and credits
 
-- Pocong, kamboja, kawung-style pattern, and rope-tie icons are original drawings made for this project (MIT).
+- Pocong, blood drips and stains, and rope-tie icons are original drawings made for this project (MIT).
 - Display font: [Almendra](https://fonts.google.com/specimen/Almendra) by Ana Sanfelippo, licensed under the SIL Open Font License 1.1. The license text is in `src/assets/fonts/OFL.txt`.
 - Research notes on similar apps, the original Pomodoro technique, and the folklore are in [`docs/RESEARCH.md`](docs/RESEARCH.md).
 

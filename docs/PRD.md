@@ -174,7 +174,7 @@ Rincian EARS ada di `requirements.md` (Requirement 1 sampai 10). Tambahan yang d
 
 ### 10.2 Arah visual
 
-- Palet terbatas: latar hampir hitam kehijauan atau biru malam, aksen putih kain kafan (gading) dan emas tua; merah tua hanya untuk status terganggu.
+- Palet terbatas: latar hampir hitam, teks putih kain kafan, aksen sogan, dan merah darah tua untuk tetesan serta status terganggu.
 - Tipografi: font display bergaya spooky **hanya untuk judul**; digit timer dan label memakai font yang sangat terbaca.
 - Aksen Indonesia: salam/teks bilingual ("Fokus / Konsentrasi", "Terganggu"), motif kain kafan dan tali pocong, nuansa kuburan/kamboja/malam Jumat. Hindari stereotip yang merendahkan.
 - Pocong: ilustrasi SVG orisinal, stylized (bukan gore), mata dan ikatan kepala sebagai fitur pengenal.
@@ -188,21 +188,25 @@ Rincian EARS ada di `requirements.md` (Requirement 1 sampai 10). Tambahan yang d
 
 ### 10.4 Salinan teks
 
-Satu suara: pocong disebut "dia" setelah diperkenalkan di tagline. Kalimat pendek, konkret, tanpa seruan kosong.
+Prinsip: sesedikit mungkin. Satu baris status, tanpa penjelasan panjang. Pocong disebut "dia".
 
 | Konteks | Teks |
 | --- | --- |
-| Tagline | "Selama kamu fokus, pocong menunggu di sudut. Pergi dari halaman ini, dan dia melompat mendekat." |
-| Idle | "Tulis niatmu, lalu tekan Mulai." |
-| Fokus aktif | "Dia menunggu di sudut. Tetap di halaman." |
-| Pergi | "Kamu pergi. Dia mulai melompat ke arahmu." |
-| Kembali | "Kamu kembali. Dia mundur, pelan-pelan." |
-| Dijeda | "Dijeda. Dia berhenti melompat, tapi belum pergi." |
-| Tiba | "Dia sampai. Sesi ini terganggu." |
-| Fokus selesai | "Satu ikatan terlepas. Dia mundur ke sudut, kamu istirahat." |
-| Ikatan terakhir | "Ikatan terakhir terlepas. Dia tenang. Istirahatlah lebih lama." |
-| Istirahat | "Istirahat. Dia tidak mengikutimu." |
-| Istirahat habis | "Istirahat habis. Apa niatmu berikutnya?" |
+| Tagline | "Tetap di halaman, atau dia datang." |
+| Idle | "Tekan Mulai." |
+| Fokus aktif | "Dia menunggu." (atau niat pengguna) |
+| Pergi | "Kamu pergi. Dia melompat." |
+| Kembali | "Dia mundur." |
+| Dijeda | "Dijeda." |
+| Tiba | "Dia sampai. Terganggu." |
+| Fokus selesai | "Satu ikatan terlepas." |
+| Ikatan terakhir | "Semua ikatan terlepas. Istirahat panjang." |
+| Istirahat | "Istirahat." |
+| Istirahat habis | "Istirahat habis." |
+
+### 10.5 Latar dan darah
+
+Latar hampir hitam (`#070505`) dengan tetesan darah di tepi atas dan dua noda di sisi. Semuanya gambar SVG orisinal, statis, tanpa animasi, dan berada di belakang konten. Darah bergaya (tetesan dan noda abstrak), tanpa sosok atau luka, sesuai batas "tidak grafis" di `product.md`.
 
 ## 11. Arsitektur dan teknologi
 
