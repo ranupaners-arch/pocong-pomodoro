@@ -11,6 +11,8 @@ import {
   markDisturbed,
   applyDurations,
   formatTime,
+  cycleProgress,
+  CYCLE_SLOTS,
 } from '../src/js/timer.js';
 
 const MIN = 60_000;
@@ -146,4 +148,30 @@ test('formatTime rounds up to whole seconds', () => {
   assert.equal(formatTime(1), '00:01');
   assert.equal(formatTime(0), '00:00');
   assert.equal(formatTime(61_000), '01:01');
+});
+
+test('cycleProgress: one tie per successful focus, all freed during the long break', () => {
+  let s = createState();
+  let t = 0;
+  assert.equal(cycleProgress(s), 0);
+  const seen = [];
+  for (let i = 1; i <= 4; i++) {
+    [s, t] = completeFocus(s, t);
+    seen.push(cycleProgress(s));
+    if (i < 4) s = tick(s, D, (t += 5 * MIN));
+  }
+  assert.deepEqual(seen, [1, 2, 3, CYCLE_SLOTS]);
+  s = reset(s, D); // resetting inside the long break keeps it freed
+  assert.equal(cycleProgress(s), CYCLE_SLOTS);
+  s = start(s, D, t);
+  s = tick(s, D, (t += 15 * MIN)); // long break ends, new cycle
+  assert.equal(s.phase, 'focus');
+  assert.equal(cycleProgress(s), 0);
+});
+
+test('cycleProgress: a disturbed focus leaves the ties as they were', () => {
+  let [s, t] = completeFocus(createState(), 0);
+  s = tick(s, D, (t += 5 * MIN));
+  s = markDisturbed(start(s, D, t));
+  assert.equal(cycleProgress(s), 1);
 });

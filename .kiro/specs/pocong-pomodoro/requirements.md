@@ -138,3 +138,15 @@ This document states required behavior in EARS notation. Implementation details 
 3. WHEN a focus session is running or paused THE SYSTEM SHALL show the intention in the status text and SHALL NOT allow editing it.
 4. WHEN a focus session completes successfully THE SYSTEM SHALL clear the field for the next session. WHEN a session is disturbed THE SYSTEM SHALL keep it so the same task can be retried.
 5. THE SYSTEM SHALL limit the intention to 80 characters and SHALL render it as plain text.
+
+### Requirement 12: Tali pocong (cycle tracker)
+
+**User Story:** As a user, I want to see how far I am through the four-focus cycle as a part of the pocong's story, so that progress means more than a number.
+
+#### Acceptance Criteria
+
+1. THE SYSTEM SHALL show four items: three ties (head, neck, feet) and the shroud, drawn as tied or untied.
+2. WHEN a focus session completes successfully THE SYSTEM SHALL untie the next item. WHEN the fourth is untied THE SYSTEM SHALL start the long break with all items untied.
+3. THE SYSTEM SHALL NOT untie anything for a disturbed session.
+4. WHEN the long break ends THE SYSTEM SHALL show all items tied again for the new cycle.
+5. THE SYSTEM SHALL expose each item's tied or untied state to assistive technology as text, not only by color or shape.
