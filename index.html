@@ -51,23 +51,23 @@
 
       <details class="settings">
         <summary>Pengaturan durasi</summary>
-        <form class="settings__form" novalidate>
+        <form class="settings__form" id="settings-form" novalidate>
           <label class="field">
             <span>Fokus (menit)</span>
-            <input type="number" inputmode="numeric" min="1" max="180" value="25" />
+            <input type="number" name="focus" inputmode="numeric" min="1" max="180" value="25" />
           </label>
           <label class="field">
             <span>Istirahat pendek (menit)</span>
-            <input type="number" inputmode="numeric" min="1" max="180" value="5" />
+            <input type="number" name="shortBreak" inputmode="numeric" min="1" max="180" value="5" />
           </label>
           <label class="field">
             <span>Istirahat panjang (menit)</span>
-            <input type="number" inputmode="numeric" min="1" max="180" value="15" />
+            <input type="number" name="longBreak" inputmode="numeric" min="1" max="180" value="15" />
           </label>
-          <p class="settings__message" role="status"></p>
+          <p class="settings__message" id="settings-message" role="status"></p>
           <div class="settings__actions">
             <button type="submit" class="btn">Simpan</button>
-            <button type="button" class="btn btn--ghost">Reset hitungan</button>
+            <button type="button" class="btn btn--ghost" id="btn-reset-counts">Reset hitungan</button>
           </div>
         </form>
       </details>

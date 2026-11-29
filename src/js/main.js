@@ -1,6 +1,5 @@
-// Wires the UI to the timer engine. Later tasks add settings, visibility, and the pocong.
+// Wires the UI to the timer engine and settings. Later tasks add visibility and the pocong.
 import {
-  DEFAULT_DURATIONS,
   createState,
   start,
   pause,
@@ -8,9 +7,13 @@ import {
   reset,
   tick,
   formatTime,
+  applyDurations,
 } from './timer.js';
+import { loadDurations, saveDurations, loadCounts, saveCounts, parseDurations } from './settings.js';
 
-const durations = DEFAULT_DURATIONS; // task 3 replaces this with saved settings
+const storage = window.localStorage;
+let durations = loadDurations(storage);
+let counts = loadCounts(storage);
 
 const el = {
   digits: document.getElementById('digits'),
@@ -19,6 +22,11 @@ const el = {
   reset: document.getElementById('btn-reset'),
   phases: document.querySelectorAll('.phases__item'),
   phaseLabel: document.getElementById('phase-label'),
+  successful: document.querySelector('[data-count="successful"]'),
+  disturbed: document.querySelector('[data-count="disturbed"]'),
+  form: document.getElementById('settings-form'),
+  message: document.getElementById('settings-message'),
+  resetCounts: document.getElementById('btn-reset-counts'),
 };
 
 const PHASE_LABEL = { focus: 'Fokus', shortBreak: 'Istirahat', longBreak: 'Istirahat panjang' };
@@ -47,6 +55,8 @@ function render() {
   el.status.textContent = statusText(state);
   el.primary.textContent = primaryLabel(state);
   el.phaseLabel.textContent = PHASE_LABEL[state.phase];
+  el.successful.textContent = counts.successful;
+  el.disturbed.textContent = counts.disturbed;
   el.phases.forEach((item) => {
     const current = item.dataset.phase === state.phase;
     item.classList.toggle('is-current', current);
@@ -57,9 +67,46 @@ function render() {
 }
 
 function update(next) {
+  // A focus session finished without the pocong arriving: count it once, on the transition.
+  if (next.event === 'focusCompleted' && state.event !== 'focusCompleted') {
+    counts = { ...counts, successful: counts.successful + 1 };
+    saveCounts(storage, counts);
+  }
   state = next;
   render();
 }
+
+function fillForm() {
+  for (const field of Object.keys(durations)) el.form.elements[field].value = durations[field];
+}
+
+function showMessage(text, kind) {
+  el.message.textContent = text;
+  el.message.dataset.kind = kind;
+}
+
+el.form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const input = Object.fromEntries(new FormData(el.form));
+  const result = parseDurations(input);
+  if (!result.ok) {
+    fillForm(); // keep the last valid values
+    showMessage('Isi menit sebagai angka bulat 1 sampai 180.', 'error');
+    return;
+  }
+  durations = result.durations;
+  saveDurations(storage, durations);
+  const idle = state.status === 'stopped';
+  update(applyDurations(state, durations));
+  showMessage(idle ? 'Tersimpan.' : 'Tersimpan. Berlaku mulai sesi berikutnya.', 'ok');
+});
+
+el.resetCounts.addEventListener('click', () => {
+  if (!window.confirm('Reset hitungan berhasil dan terganggu?')) return;
+  counts = { successful: 0, disturbed: 0 };
+  saveCounts(storage, counts);
+  render();
+});
 
 el.primary.addEventListener('click', () => {
   const now = Date.now();
@@ -76,4 +123,5 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) update(tick(state, durations, Date.now()));
 });
 
+fillForm();
 render();
