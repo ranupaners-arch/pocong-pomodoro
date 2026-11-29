@@ -187,10 +187,18 @@ function syncPocong(now = Date.now()) {
   pocong = setDirection(pocong, directionFor(state, presence.isAway()), now);
 }
 
+let lastCreep = '';
+
 function paintPocong() {
   // Reduced motion: coarse steps, no leaping. Otherwise the pocong hops toward the user.
   const pose = reducedMotion.matches ? { position: quantize(pocong.proximity), lift: 0 } : hopPose(pocong.proximity);
   el.stage.style.setProperty('--proximity', pose.position.toFixed(3));
+  // The whole page reacts too: blood creeps down and the edges darken (see base.css).
+  const creep = pose.position.toFixed(3);
+  if (creep !== lastCreep) {
+    lastCreep = creep;
+    document.documentElement.style.setProperty('--creep', creep);
+  }
   el.stage.style.setProperty('--lift', pose.lift.toFixed(3));
 }
 

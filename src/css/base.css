@@ -86,6 +86,33 @@ p {
   border: 0;
 }
 
+/* --creep (0 = calm, 1 = the pocong has arrived) is set by main.js from the pocong's stepped
+   position. It is a registered property so the change eases in instead of jumping. */
+@property --creep {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --drip-w: clamp(320px, 30vw, 520px);
+  transition: --creep 1.2s ease-out;
+}
+
+/* Edges darken and redden as the pocong gets closer. Below the pocong, above the page. */
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(0, 0, 0, 0) calc(78% - var(--creep) * 50%),
+    rgba(48, 0, 8, calc(var(--creep) * 0.7)) 100%
+  );
+}
+
 /* Blood, kept stylized: drips from the top edge and two stains. Static, behind everything,
    no animation. z-index -1 keeps them above the page background but below all content. */
 body::before {
@@ -94,8 +121,10 @@ body::before {
   top: 0;
   left: 0;
   right: 0;
-  height: clamp(7rem, 24vh, 13rem);
-  background: url("../assets/blood-drips.svg") top left / clamp(320px, 30vw, 520px) auto repeat-x;
+  /* 0.396 is the drip tile's height / width. The art is stretched downward as --creep rises,
+     so the drips lengthen while the pocong closes in. */
+  height: calc(var(--drip-w) * 0.396 * (1 + var(--creep) * 2.4));
+  background: url("../assets/blood-drips.svg") top left / var(--drip-w) 100% repeat-x;
   pointer-events: none;
   z-index: -1;
 }
@@ -107,7 +136,7 @@ body::after {
   background:
     url("../assets/blood-splatter.svg") left -3rem bottom 14% / 13rem auto no-repeat,
     url("../assets/blood-splatter.svg") right -4rem top 38% / 15rem auto no-repeat;
-  opacity: 0.55;
+  opacity: calc(0.55 + var(--creep) * 0.4);
   pointer-events: none;
   z-index: -1;
 }
