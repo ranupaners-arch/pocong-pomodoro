@@ -15,6 +15,7 @@ import {
 } from './timer.js';
 import { createAudio } from './audio.js';
 import { normalizeIntention } from './intention.js';
+import { tabTitle, eyeLevel, eyeFaviconHref } from './tab.js';
 import { watchAway } from './visibility.js';
 import { GRACE_MS, createPocong, resetPocong, advance, setDirection, directionFor, quantize, hopPose } from './pocong.js';
 import {
@@ -153,9 +154,32 @@ function render() {
     if (current) item.setAttribute('aria-current', 'true');
     else item.removeAttribute('aria-current');
   });
-  if (focusRunning(state) && presence.isAway()) document.title = `Kembali! Dia melompat · ${time}`;
-  else if (state.status === 'disturbed') document.title = 'Terganggu · Pocong Pomodoro';
-  else document.title = state.status === 'stopped' ? 'Pocong Pomodoro' : `${time} · ${PHASE_LABEL[state.phase]}`;
+  renderTab(time);
+}
+
+// While the user is away the tab is all they see: the title counts hops and the favicon
+// becomes eyes that grow and redden. When they are back, the normal icon returns.
+const favicon = document.getElementById('favicon');
+const normalFavicon = favicon.getAttribute('href');
+let shownFavicon = normalFavicon;
+
+function renderTab(time) {
+  const away = presence.isAway();
+  document.title = tabTitle({
+    status: state.status,
+    phaseLabel: PHASE_LABEL[state.phase],
+    away,
+    focusRunning: focusRunning(state),
+    proximity: pocong.proximity,
+    time,
+  });
+  const haunted = state.status === 'disturbed' || (focusRunning(state) && away);
+  const href = haunted ? eyeFaviconHref(state.status === 'disturbed' ? 1 : eyeLevel(pocong.proximity)) : normalFavicon;
+  if (href !== shownFavicon) {
+    shownFavicon = href;
+    favicon.setAttribute('href', href);
+    favicon.setAttribute('type', 'image/svg+xml');
+  }
 }
 
 // Direction depends on timer state and the away signal; call this whenever either changes.
