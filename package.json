@@ -1,0 +1,11 @@
+{
+  "name": "pocong-pomodoro",
+  "private": true,
+  "type": "module",
+  "description": "Pomodoro focus timer with a pocong. Static, no dependencies.",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

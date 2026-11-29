@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="src/css/layout.css" />
     <link rel="stylesheet" href="src/css/pocong.css" />
     <link rel="stylesheet" href="src/css/motion.css" />
-    <!-- Shell only: behavior is added in later tasks. See .kiro/specs/pocong-pomodoro/tasks.md -->
+    <!-- Behavior is added task by task. See .kiro/specs/pocong-pomodoro/tasks.md -->
   </head>
   <body>
     <a class="skip-link" href="#timer">Lewati ke timer</a>
@@ -22,19 +22,19 @@
       </header>
 
       <nav class="phases" aria-label="Fase sesi">
-        <span class="phases__item is-current" aria-current="true">Fokus</span>
-        <span class="phases__item">Istirahat</span>
-        <span class="phases__item">Istirahat panjang</span>
+        <span class="phases__item is-current" data-phase="focus" aria-current="true">Fokus</span>
+        <span class="phases__item" data-phase="shortBreak">Istirahat</span>
+        <span class="phases__item" data-phase="longBreak">Istirahat panjang</span>
       </nav>
 
       <section class="timer" id="timer" aria-labelledby="phase-label">
         <p class="timer__phase" id="phase-label">Fokus</p>
-        <p class="timer__digits" role="timer" aria-live="off">25:00</p>
-        <p class="timer__status" role="status">Siap fokus? Tekan Mulai.</p>
+        <p class="timer__digits" id="digits" role="timer" aria-live="off">25:00</p>
+        <p class="timer__status" id="status" role="status">Siap fokus? Tekan Mulai.</p>
 
         <div class="controls">
-          <button type="button" class="btn btn--primary">Mulai</button>
-          <button type="button" class="btn">Reset</button>
+          <button type="button" class="btn btn--primary" id="btn-primary">Mulai</button>
+          <button type="button" class="btn" id="btn-reset">Reset</button>
         </div>
       </section>
 
@@ -76,5 +76,7 @@
     <div class="stage" aria-hidden="true">
       <img class="pocong" src="src/assets/pocong.svg" alt="" width="120" height="240" />
     </div>
+
+    <script type="module" src="src/js/main.js"></script>
   </body>
 </html>
