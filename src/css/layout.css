@@ -180,6 +180,10 @@
   font-size: 0.875rem;
 }
 
+.settings__message[data-kind="ok"] {
+  color: var(--accent);
+}
+
 .settings__actions {
   display: flex;
   flex-wrap: wrap;
