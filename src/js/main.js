@@ -1,4 +1,4 @@
-// Wires the UI to the timer, settings, away signal, and pocong. The scare comes in a later task.
+// Wires the UI to the timer, settings, away signal, pocong, and the arrival scare.
 import {
   createState,
   start,
@@ -8,7 +8,9 @@ import {
   tick,
   formatTime,
   applyDurations,
+  markDisturbed,
 } from './timer.js';
+import { createAudio } from './audio.js';
 import { watchAway } from './visibility.js';
 import { createPocong, resetPocong, advance, setDirection, directionFor, quantize } from './pocong.js';
 import { loadDurations, saveDurations, loadCounts, saveCounts, parseDurations } from './settings.js';
@@ -30,7 +32,10 @@ const el = {
   message: document.getElementById('settings-message'),
   resetCounts: document.getElementById('btn-reset-counts'),
   stage: document.querySelector('.stage'),
+  timer: document.getElementById('timer'),
+  scare: document.getElementById('scare'),
 };
+const audio = createAudio();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const PHASE_LABEL = { focus: 'Fokus', shortBreak: 'Istirahat', longBreak: 'Istirahat panjang' };
@@ -41,6 +46,7 @@ let pocong = createPocong(Date.now());
 const focusRunning = (s) => s.status === 'running' && s.phase === 'focus';
 
 function statusText(s) {
+  if (s.status === 'disturbed') return 'Pocong sudah sampai. Sesi terganggu.';
   if (s.event === 'focusCompleted') return 'Sesi selesai. Pocong pulang. Istirahat dulu.';
   if (s.event === 'breakEnded') return 'Istirahat selesai. Siap fokus lagi?';
   if (s.status === 'paused') return 'Dijeda.';
@@ -57,6 +63,7 @@ function statusText(s) {
 function primaryLabel(s) {
   if (s.status === 'running') return 'Jeda';
   if (s.status === 'paused') return 'Lanjut';
+  if (s.status === 'disturbed') return 'Mulai lagi';
   return 'Mulai';
 }
 
@@ -65,7 +72,8 @@ function render() {
   el.digits.textContent = time;
   el.status.textContent = statusText(state);
   el.primary.textContent = primaryLabel(state);
-  el.phaseLabel.textContent = PHASE_LABEL[state.phase];
+  el.phaseLabel.textContent = state.status === 'disturbed' ? 'Terganggu' : PHASE_LABEL[state.phase];
+  el.timer.classList.toggle('is-disturbed', state.status === 'disturbed');
   el.successful.textContent = counts.successful;
   el.disturbed.textContent = counts.disturbed;
   el.phases.forEach((item) => {
@@ -75,6 +83,7 @@ function render() {
     else item.removeAttribute('aria-current');
   });
   if (focusRunning(state) && presence.isAway()) document.title = `Pocong mendekat! · ${time}`;
+  else if (state.status === 'disturbed') document.title = 'Terganggu · Pocong Pomodoro';
   else document.title = state.status === 'stopped' ? 'Pocong Pomodoro' : `${time} · ${PHASE_LABEL[state.phase]}`;
 }
 
@@ -89,11 +98,49 @@ function paintPocong() {
   el.stage.dataset.moving = pocong.direction === 'approach' && pocong.proximity < 1 && pocong.graceLeftMs === 0 ? 'approach' : 'none';
 }
 
+// Scare plays only while the page is visible. If the pocong arrived in a hidden tab,
+// the session is already disturbed and the scare waits until the user returns.
+let pendingScare = false;
+let scareTimer = null;
+
+function playScare() {
+  pendingScare = false;
+  el.scare.hidden = false;
+  el.scare.classList.remove('is-playing');
+  void el.scare.offsetWidth; // restart the CSS animation
+  el.scare.classList.add('is-playing');
+  audio.playSting(); // returns false if audio is blocked; the visual and the label still show
+  clearTimeout(scareTimer);
+  scareTimer = setTimeout(() => {
+    el.scare.hidden = true;
+    el.scare.classList.remove('is-playing');
+  }, reducedMotion.matches ? 2500 : 1400);
+}
+
+function triggerScare() {
+  if (document.hidden) pendingScare = true;
+  else playScare();
+}
+
+// Called whenever the pocong may have moved. Runs once per session: the state becomes
+// 'disturbed', which is not a running focus, so it cannot retrigger.
+function checkArrival(now) {
+  if (!pocong.arrived || !focusRunning(state) || pocong.arrivedAt >= state.endAt) return;
+  // Freeze the clock at the moment of arrival, which may be earlier than `now` in a throttled tab.
+  state = markDisturbed(tick(state, durations, pocong.arrivedAt));
+  counts = { ...counts, disturbed: counts.disturbed + 1 };
+  saveCounts(storage, counts);
+  syncPocong(now);
+  render();
+  triggerScare();
+}
+
 function update(next) {
   // A focus session finished without the pocong arriving: count it once, on the transition.
   if (next.event === 'focusCompleted' && state.event !== 'focusCompleted') {
     counts = { ...counts, successful: counts.successful + 1 };
     saveCounts(storage, counts);
+    if (pocong.arrived) pocong = resetPocong(Date.now()); // the timer ended before the pocong got there
   }
   state = next;
   syncPocong();
@@ -137,6 +184,7 @@ el.primary.addEventListener('click', () => {
   if (state.status === 'running') update(pause(state, now));
   else if (state.status === 'paused') update(resume(state, now));
   else {
+    audio.prime(); // user gesture: allowed to start audio
     pocong = resetPocong(now); // a new session always starts with the pocong at rest
     paintPocong();
     update(start(state, durations, now));
@@ -153,25 +201,35 @@ el.reset.addEventListener('click', () => {
 setInterval(() => {
   const now = Date.now();
   pocong = advance(pocong, now);
+  checkArrival(now);
   paintPocong(); // rAF is paused in hidden tabs; this keeps the value current
   update(tick(state, durations, now));
 }, 250);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) update(tick(state, durations, Date.now()));
+  const now = Date.now();
+  pocong = advance(pocong, now); // catch up before the away signal flips the direction
+  checkArrival(now);
+  if (!document.hidden) {
+    update(tick(state, durations, now));
+    if (pendingScare) playScare();
+  }
 });
 
-// Away signal. The pocong module (task 5) will consume this; for now it is exposed for CSS and debugging.
+// Away signal: feeds the pocong direction and is exposed on body[data-away] for CSS and debugging.
 const presence = watchAway({
   onChange: (away, now) => {
     document.body.dataset.away = String(away);
     syncPocong(now);
+    checkArrival(now);
     render();
   },
 });
 document.body.dataset.away = String(presence.isAway());
 
 function frame() {
-  pocong = advance(pocong, Date.now());
+  const now = Date.now();
+  pocong = advance(pocong, now);
+  checkArrival(now);
   paintPocong();
   requestAnimationFrame(frame);
 }

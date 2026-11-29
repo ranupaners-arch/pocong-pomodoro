@@ -34,3 +34,74 @@
     transform: translateY(-5%);
   }
 }
+
+/* Jump-scare overlay: one short fade and zoom (about 1.4 s), no flashing. */
+.scare {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(40, 0, 6, 0.82) 0%, rgba(0, 0, 0, 0.95) 80%);
+  pointer-events: none;
+}
+
+.scare[hidden] {
+  display: none;
+}
+
+.scare__pocong {
+  width: min(55vw, 14rem);
+  height: auto;
+}
+
+.scare__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 6vw, 2rem);
+  color: var(--text);
+}
+
+.scare.is-playing {
+  animation: scare-fade 1.4s ease-out forwards;
+}
+
+.scare.is-playing .scare__pocong {
+  animation: scare-zoom 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes scare-fade {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scare-zoom {
+  0% {
+    transform: scale(0.5);
+  }
+  35% {
+    transform: scale(1.25);
+  }
+  45% {
+    transform: scale(1.2) translateX(-6px);
+  }
+  55% {
+    transform: scale(1.25) translateX(6px);
+  }
+  100% {
+    transform: scale(1.3);
+  }
+}

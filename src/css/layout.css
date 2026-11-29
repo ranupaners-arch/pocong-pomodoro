@@ -52,6 +52,14 @@
   border-radius: var(--radius);
 }
 
+.timer.is-disturbed {
+  border-color: var(--danger);
+}
+
+.timer.is-disturbed .timer__phase {
+  color: var(--danger);
+}
+
 .timer__phase {
   color: var(--accent);
   text-transform: uppercase;
