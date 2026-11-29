@@ -17,28 +17,14 @@
 
     <main class="app">
       <header class="app__header">
-        <p class="app__eyebrow">Malam Jumat Kliwon</p>
+        <p class="app__eyebrow">
+          <img class="app__flower" src="src/assets/kamboja.svg" alt="" width="18" height="18" />
+          Malam Jumat Kliwon
+          <img class="app__flower" src="src/assets/kamboja.svg" alt="" width="18" height="18" />
+        </p>
         <h1 class="app__title">Pocong Pomodoro</h1>
-        <img class="app__flower" src="src/assets/kamboja.svg" alt="" width="28" height="28" />
         <p class="app__tagline">Selama kamu fokus, pocong menunggu di sudut. Pergi dari halaman ini, dan dia melompat mendekat.</p>
       </header>
-
-      <nav class="phases" aria-label="Fase sesi">
-        <span class="phases__item is-current" data-phase="focus" aria-current="true">Fokus</span>
-        <span class="phases__item" data-phase="shortBreak">Istirahat</span>
-        <span class="phases__item" data-phase="longBreak">Istirahat panjang</span>
-      </nav>
-
-      <section class="ties" aria-labelledby="ties-title">
-        <h2 class="ties__title" id="ties-title">Tali pocong</h2>
-        <ol class="ties__list" id="ties">
-          <li class="ties__item"><span class="ties__knot" aria-hidden="true"></span><span class="ties__name">Kepala</span><span class="visually-hidden ties__state"></span></li>
-          <li class="ties__item"><span class="ties__knot" aria-hidden="true"></span><span class="ties__name">Leher</span><span class="visually-hidden ties__state"></span></li>
-          <li class="ties__item"><span class="ties__knot" aria-hidden="true"></span><span class="ties__name">Kaki</span><span class="visually-hidden ties__state"></span></li>
-          <li class="ties__item"><span class="ties__knot" aria-hidden="true"></span><span class="ties__name">Kain</span><span class="visually-hidden ties__state"></span></li>
-        </ol>
-        <p class="ties__caption" id="ties-caption">Fokus yang berhasil melepas satu ikatan.</p>
-      </section>
 
       <section class="timer" id="timer" aria-labelledby="phase-label">
         <p class="timer__phase" id="phase-label">Fokus</p>
@@ -66,46 +52,70 @@
         </div>
       </section>
 
-      <section class="counts" aria-label="Hitungan sesi">
-        <p class="counts__item">
-          <span class="counts__label">Berhasil</span>
-          <span class="counts__value" data-count="successful">0</span>
-        </p>
-        <p class="counts__item counts__item--disturbed">
-          <span class="counts__label">Terganggu</span>
-          <span class="counts__value" data-count="disturbed">0</span>
-        </p>
-      </section>
-
-      <p class="interruptions" id="interruptions" aria-live="off"></p>
-
-      <details class="settings">
-        <summary>Pengaturan durasi</summary>
-        <form class="settings__form" id="settings-form" novalidate>
-          <p class="settings__note">
-            Angka 25 menit adalah kebiasaan, bukan hasil penelitian. Pilih ritme yang cocok untukmu.
-          </p>
-          <div class="settings__presets" id="presets" role="group" aria-label="Preset durasi"></div>
-          <label class="field">
-            <span>Fokus (menit)</span>
-            <input type="number" name="focus" inputmode="numeric" min="1" max="180" value="25" />
-          </label>
-          <label class="field">
-            <span>Istirahat pendek (menit)</span>
-            <input type="number" name="shortBreak" inputmode="numeric" min="1" max="180" value="5" />
-          </label>
-          <label class="field">
-            <span>Istirahat panjang (menit)</span>
-            <input type="number" name="longBreak" inputmode="numeric" min="1" max="180" value="15" />
-          </label>
-          <p class="settings__message" id="settings-message" role="status"></p>
-          <div class="settings__actions">
-            <button type="submit" class="btn">Simpan</button>
-            <button type="button" class="btn btn--ghost" id="btn-reset-counts">Reset hitungan</button>
+      <div class="side">
+        <nav class="phases" aria-label="Fase sesi">
+          <span class="phases__item is-current" data-phase="focus" aria-current="true">Fokus</span>
+          <span class="phases__item" data-phase="shortBreak">Istirahat</span>
+          <span class="phases__item" data-phase="longBreak">Istirahat panjang</span>
+        </nav>
+        <section class="ties" aria-labelledby="ties-title">
+          <div class="ties__head">
+            <h2 class="ties__title" id="ties-title">Tali pocong</h2>
+            <p class="ties__caption" id="ties-caption">Fokus yang berhasil melepas satu ikatan.</p>
           </div>
-        </form>
-      </details>
+          <ol class="ties__list" id="ties">
+            <li class="ties__item"><span class="ties__knot" aria-hidden="true"></span><span class="ties__name">Kepala</span><span class="visually-hidden ties__state"></span></li>
+            <li class="ties__item"><span class="ties__knot" aria-hidden="true"></span><span class="ties__name">Leher</span><span class="visually-hidden ties__state"></span></li>
+            <li class="ties__item"><span class="ties__knot" aria-hidden="true"></span><span class="ties__name">Kaki</span><span class="visually-hidden ties__state"></span></li>
+            <li class="ties__item"><span class="ties__knot" aria-hidden="true"></span><span class="ties__name">Kain</span><span class="visually-hidden ties__state"></span></li>
+          </ol>
+        </section>
+        <section class="counts" aria-label="Hitungan sesi">
+          <p class="counts__item">
+            <span class="counts__label">Berhasil</span>
+            <span class="counts__value" data-count="successful">0</span>
+          </p>
+          <p class="counts__item counts__item--disturbed">
+            <span class="counts__label">Terganggu</span>
+            <span class="counts__value" data-count="disturbed">0</span>
+          </p>
+        </section>
+        <div class="footer">
+          <button type="button" class="btn btn--small" id="btn-settings" aria-haspopup="dialog">Pengaturan</button>
+          <p class="interruptions" id="interruptions" aria-live="off"></p>
+        </div>
+      </div>
     </main>
+
+    <dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <div class="dialog__header">
+        <h2 class="dialog__title" id="settings-title">Pengaturan durasi</h2>
+        <button type="button" class="btn btn--small btn--ghost" id="btn-settings-close">Tutup</button>
+      </div>
+      <form class="settings__form" id="settings-form" novalidate>
+        <p class="settings__note">
+          Angka 25 menit adalah kebiasaan, bukan hasil penelitian. Pilih ritme yang cocok untukmu.
+        </p>
+        <div class="settings__presets" id="presets" role="group" aria-label="Preset durasi"></div>
+        <label class="field">
+          <span>Fokus (menit)</span>
+          <input type="number" name="focus" inputmode="numeric" min="1" max="180" value="25" />
+        </label>
+        <label class="field">
+          <span>Istirahat pendek (menit)</span>
+          <input type="number" name="shortBreak" inputmode="numeric" min="1" max="180" value="5" />
+        </label>
+        <label class="field">
+          <span>Istirahat panjang (menit)</span>
+          <input type="number" name="longBreak" inputmode="numeric" min="1" max="180" value="15" />
+        </label>
+        <p class="settings__message" id="settings-message" role="status"></p>
+        <div class="settings__actions">
+          <button type="submit" class="btn">Simpan</button>
+          <button type="button" class="btn btn--ghost" id="btn-reset-counts">Reset hitungan</button>
+        </div>
+      </form>
+    </dialog>
 
     <div class="stage" aria-hidden="true">
       <img class="pocong" src="src/assets/pocong.svg" alt="" width="120" height="240" />

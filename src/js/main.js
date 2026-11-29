@@ -245,6 +245,18 @@ for (const preset of PRESETS) {
   presetsBox.append(button);
 }
 
+// Settings live in a dialog, so the main screen never needs to scroll to reach them.
+const settingsDialog = document.getElementById('settings-dialog');
+document.getElementById('btn-settings').addEventListener('click', () => {
+  showMessage('', 'ok');
+  fillForm(); // always start from the saved values
+  settingsDialog.showModal();
+});
+document.getElementById('btn-settings-close').addEventListener('click', () => settingsDialog.close());
+settingsDialog.addEventListener('click', (event) => {
+  if (event.target === settingsDialog) settingsDialog.close(); // click on the backdrop
+});
+
 el.form.addEventListener('submit', (event) => {
   event.preventDefault();
   const input = Object.fromEntries(new FormData(el.form));

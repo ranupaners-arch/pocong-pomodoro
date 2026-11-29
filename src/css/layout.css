@@ -1,43 +1,105 @@
-/* Page layout. Mobile-first; the pocong stage never covers the controls. */
+/* Layout: the whole app fits one screen, so the page does not scroll on normal viewports.
+   Phones: one column. Wide screens: timer on the left, context on the right.
+   Very short screens fall back to scrolling instead of clipping content. */
+
 .app {
-  width: min(100%, 32rem);
+  width: min(100%, 34rem);
+  min-height: 100dvh;
   margin: 0 auto;
-  padding: 1.5rem var(--space) 14rem; /* bottom space keeps content clear of the pocong */
+  padding: clamp(0.5rem, 2vh, 1.25rem) var(--space);
   display: grid;
-  gap: 1.5rem;
+  align-content: center;
+  gap: clamp(0.5rem, 1.6vh, 0.9rem);
 }
+
+/* Phones: .side dissolves so its parts can sit around the timer in this order. */
+.side {
+  display: contents;
+}
+
+.app__header { order: 0; }
+.phases { order: 1; }
+.ties { order: 2; }
+.timer { order: 3; }
+.counts { order: 4; }
+.footer { order: 5; }
+
+@media (min-width: 52rem) {
+  .app {
+    width: min(100%, 58rem);
+    grid-template-columns: 1.1fr 1fr;
+    column-gap: 1.5rem;
+    align-content: center;
+    align-items: start;
+  }
+
+  .app__header {
+    grid-column: 1 / -1;
+    margin-bottom: 0.5rem;
+  }
+
+  .timer {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .side {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    gap: clamp(0.5rem, 1.6vh, 0.9rem);
+    align-self: stretch;
+    align-content: center;
+  }
+
+  .phases,
+  .ties,
+  .counts,
+  .footer {
+    order: 0;
+  }
+}
+
+/* ---------- header ---------- */
 
 .app__header {
   text-align: center;
 }
 
 .app__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   color: var(--accent);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
+}
+
+.app__flower {
+  opacity: 0.9;
 }
 
 .app__title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.4rem, 11vw, 3.5rem);
-  line-height: 1.05;
+  font-size: clamp(1.9rem, min(8.5vw, 7vh), 3rem);
+  line-height: 1.1;
   letter-spacing: 0.02em;
   color: var(--text);
   text-shadow: 0 0 22px rgba(217, 138, 95, 0.28);
 }
 
-.app__flower {
-  display: block;
-  margin: 0.5rem auto 0;
-  opacity: 0.9;
+.app__tagline {
+  margin: 0.15rem auto 0;
+  max-width: 40rem;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  text-wrap: balance;
 }
 
-.app__tagline {
-  margin-top: 0.25rem;
-  color: var(--text-muted);
-}
+/* ---------- phase pills ---------- */
 
 .phases {
   display: flex;
@@ -47,11 +109,11 @@
 }
 
 .phases__item {
-  padding: 0.25rem 0.75rem;
+  padding: 0.2rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 2px;
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .phases__item.is-current {
@@ -59,24 +121,38 @@
   color: var(--accent);
 }
 
-/* Tali pocong: one tie undone per successful focus. */
+/* ---------- tali pocong ---------- */
+
 .ties {
   text-align: center;
 }
 
+.ties__head {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
 .ties__title {
   color: var(--text-muted);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.15em;
   text-transform: uppercase;
+}
+
+.ties__caption {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
 }
 
 .ties__list {
   display: flex;
   justify-content: center;
   gap: 1.25rem;
-  margin: 0.5rem 0 0;
+  margin: 0.25rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -84,14 +160,14 @@
 .ties__item {
   display: grid;
   justify-items: center;
-  gap: 0.25rem;
+  gap: 0.1rem;
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
 }
 
 .ties__knot {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 1.6rem;
+  height: 1.6rem;
   background: url("../assets/tie-tied.svg") center / contain no-repeat;
 }
 
@@ -103,16 +179,11 @@
   background-image: url("../assets/tie-untied.svg");
 }
 
-.ties__caption {
-  margin-top: 0.5rem;
-  min-height: 1.5em;
-  color: var(--text-muted);
-  font-size: 0.875rem;
-}
+/* ---------- timer ---------- */
 
 .timer {
   text-align: center;
-  padding: 1.75rem var(--space);
+  padding: clamp(0.75rem, 2.4vh, 1.5rem) var(--space);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -132,33 +203,37 @@
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .timer__digits {
   font-family: var(--font-digits);
-  font-size: clamp(3.5rem, 22vw, 6rem);
+  font-size: clamp(3rem, min(19vw, 14vh), 6rem);
   font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
-  margin: 0.5rem 0;
+  margin: 0.25rem 0;
 }
 
 .timer__status {
   color: var(--text-muted);
-  min-height: 1.5em;
+  /* two lines reserved so a longer message never moves the layout; the text sits in the middle */
+  display: grid;
+  align-content: center;
+  min-height: 3em;
+  font-size: 0.9375rem;
 }
 
 .intention {
   display: grid;
-  gap: 0.25rem;
-  margin-top: 1.25rem;
+  gap: 0.2rem;
+  margin-top: 0.5rem;
   text-align: left;
 }
 
 .intention__label {
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .intention__input {
@@ -168,7 +243,7 @@
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .intention__input:disabled {
@@ -180,13 +255,15 @@
   display: flex;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  margin-top: clamp(0.6rem, 1.8vh, 1rem);
 }
+
+/* ---------- buttons ---------- */
 
 .btn {
   min-height: 44px;
   min-width: 44px;
-  padding: 0.6rem 1.25rem;
+  padding: 0.5rem 1.25rem;
   font: inherit;
   font-weight: 600;
   color: var(--text);
@@ -211,6 +288,13 @@
   color: var(--text-muted);
 }
 
+.btn--small {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+/* ---------- counts ---------- */
+
 .counts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -220,7 +304,7 @@
 .counts__item {
   display: grid;
   text-align: center;
-  padding: 0.75rem;
+  padding: 0.35rem 0.5rem;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -228,82 +312,60 @@
 
 .counts__label {
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .counts__value {
   font-family: var(--font-digits);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .counts__item--disturbed .counts__value {
   color: var(--danger);
 }
 
-.settings {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.75rem var(--space);
-}
+/* ---------- footer: settings button and interruption tally ---------- */
 
-.settings summary {
-  cursor: pointer;
-  font-weight: 600;
-  min-height: 44px;
+.footer {
   display: flex;
   align-items: center;
-}
-
-.settings__form {
-  display: grid;
-  gap: 0.75rem;
-  padding-top: 0.5rem;
-}
-
-.field {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.field input {
-  min-height: 44px;
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-.settings__message {
-  min-height: 1.5em;
-  color: var(--danger);
-  font-size: 0.875rem;
-}
-
-.settings__message[data-kind="ok"] {
-  color: var(--accent);
-}
-
-.settings__actions {
-  display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.5rem 0.75rem;
+  padding-right: clamp(0rem, 14vw, 5rem); /* keep text clear of the pocong in the corner on phones */
 }
 
-.btn--small {
-  min-height: 44px;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.875rem;
+.interruptions {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
 }
+
+.interruptions:empty {
+  display: none;
+}
+
+@media (min-width: 52rem) {
+  .footer {
+    padding-right: 0;
+  }
+}
+
+/* ---------- interruption prompt: a toast, so it never changes the layout ---------- */
 
 .interrupt {
-  margin-top: 1rem;
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 6;
+  width: min(92vw, 26rem);
   padding: 0.75rem;
-  border: 1px dashed var(--border);
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent);
   border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  text-align: center;
 }
 
 .interrupt[hidden] {
@@ -323,10 +385,39 @@
   margin-top: 0.5rem;
 }
 
-.interruptions {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.875rem;
+/* ---------- settings dialog ---------- */
+
+.dialog {
+  width: min(92vw, 28rem);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 1rem;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.dialog__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.settings__form {
+  display: grid;
+  gap: 0.75rem;
 }
 
 .settings__note {
@@ -338,4 +429,71 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field input {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.settings__message {
+  min-height: 1.5em;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.settings__message[data-kind="ok"] {
+  color: var(--accent);
+}
+
+.settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- short screens: drop what is not essential before resorting to scroll ---------- */
+
+@media (max-height: 760px) and (max-width: 51.99rem) {
+  .app__tagline {
+    display: none;
+  }
+}
+
+@media (max-height: 640px) {
+  .intention__label,
+  .ties__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .ties__name {
+    display: none;
+  }
+
+  .timer__status {
+    min-height: 2.6em;
+  }
+
+  .timer__digits {
+    font-size: clamp(2.6rem, min(17vw, 12vh), 5rem);
+  }
+
+  .counts__item {
+    padding: 0.15rem 0.5rem;
+  }
 }
