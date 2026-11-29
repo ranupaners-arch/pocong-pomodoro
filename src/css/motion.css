@@ -11,10 +11,6 @@
     scroll-behavior: auto !important;
   }
 
-  .stage[data-moving="approach"] .pocong {
-    animation: none;
-  }
-
   /* Arrival is shown as a plain text card: no zoom or shake. JS hides it after a short delay. */
   .scare.is-playing,
   .scare.is-playing .scare__pocong {

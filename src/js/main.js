@@ -12,7 +12,7 @@ import {
 } from './timer.js';
 import { createAudio } from './audio.js';
 import { watchAway } from './visibility.js';
-import { createPocong, resetPocong, advance, setDirection, directionFor, quantize } from './pocong.js';
+import { createPocong, resetPocong, advance, setDirection, directionFor, quantize, hopPose } from './pocong.js';
 import { loadDurations, saveDurations, loadCounts, saveCounts, parseDurations } from './settings.js';
 
 const storage = window.localStorage;
@@ -93,9 +93,10 @@ function syncPocong(now = Date.now()) {
 }
 
 function paintPocong() {
-  const value = reducedMotion.matches ? quantize(pocong.proximity) : pocong.proximity;
-  el.stage.style.setProperty('--proximity', value.toFixed(3));
-  el.stage.dataset.moving = pocong.direction === 'approach' && pocong.proximity < 1 && pocong.graceLeftMs === 0 ? 'approach' : 'none';
+  // Reduced motion: coarse steps, no leaping. Otherwise the pocong hops toward the user.
+  const pose = reducedMotion.matches ? { position: quantize(pocong.proximity), lift: 0 } : hopPose(pocong.proximity);
+  el.stage.style.setProperty('--proximity', pose.position.toFixed(3));
+  el.stage.style.setProperty('--lift', pose.lift.toFixed(3));
 }
 
 // Scare plays only while the page is visible. If the pocong arrived in a hidden tab,

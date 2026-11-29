@@ -10,6 +10,9 @@ import {
   setDirection,
   directionFor,
   quantize,
+  hopPose,
+  HOPS,
+  AIR_FRACTION,
 } from '../src/js/pocong.js';
 
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -100,4 +103,50 @@ test('quantize snaps to coarse steps', () => {
   assert.equal(quantize(0), 0);
   assert.equal(quantize(0.3), 0.25);
   assert.equal(quantize(0.9), 1);
+});
+
+test('hopPose: endpoints are exact and have no lift', () => {
+  assert.deepEqual(hopPose(0), { position: 0, lift: 0 });
+  assert.deepEqual(hopPose(1), { position: 1, lift: 0 });
+  assert.deepEqual(hopPose(-0.2), { position: 0, lift: 0 });
+});
+
+test('hopPose: position never goes backwards as proximity rises, and stays within 0..1', () => {
+  let last = 0;
+  for (let i = 0; i <= 2000; i++) {
+    const { position, lift } = hopPose(i / 2000);
+    assert.ok(position >= last - 1e-12, `regressed at ${i}`);
+    assert.ok(position >= 0 && position <= 1);
+    assert.ok(lift >= 0 && lift <= 1);
+    last = position;
+  }
+});
+
+test('hopPose: it holds still between leaps', () => {
+  // just after a leap ends, within the same step, position is constant and lift is 0
+  const stepStart = 3 / HOPS;
+  const a = hopPose(stepStart + (AIR_FRACTION + 0.1) / HOPS);
+  const b = hopPose(stepStart + 0.95 / HOPS);
+  assert.equal(a.position, b.position);
+  assert.ok(Math.abs(a.position - 4 / HOPS) < 1e-9);
+  assert.ok(a.lift < 1e-9 && b.lift < 1e-9);
+});
+
+test('hopPose: it lifts mid-leap and lands exactly on the next step', () => {
+  const mid = hopPose((2 + AIR_FRACTION / 2) / HOPS);
+  assert.ok(mid.lift > 0.99);
+  assert.ok(mid.position > 2 / HOPS && mid.position < 3 / HOPS);
+  const landed = hopPose((2 + AIR_FRACTION) / HOPS);
+  assert.ok(Math.abs(landed.position - 3 / HOPS) < 1e-9);
+});
+
+test('hopPose: it makes HOPS leaps from 0 to 1', () => {
+  let leaps = 0;
+  let wasAir = false;
+  for (let i = 1; i < 10000; i++) {
+    const air = hopPose(i / 10000).lift > 0.001;
+    if (air && !wasAir) leaps++;
+    wasAir = air;
+  }
+  assert.equal(leaps, HOPS);
 });

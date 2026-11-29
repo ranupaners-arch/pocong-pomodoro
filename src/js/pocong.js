@@ -67,3 +67,21 @@ export function directionFor(timerState, away) {
 export function quantize(proximity, steps = 4) {
   return Math.round(proximity * steps) / steps;
 }
+
+// Presentation: a pocong has its feet bound, so it hops instead of gliding.
+// The model above stays continuous (timing and arrival depend on it). This maps it to a
+// stepped pose: HOPS jumps from rest to arrival, each one a short leap followed by a pause.
+export const HOPS = 10;
+export const AIR_FRACTION = 0.4; // share of each step spent in the air
+
+// Returns { position, lift }, both 0..1. `position` replaces proximity for placement;
+// `lift` is the height of the current leap (0 while standing still).
+export function hopPose(proximity, hops = HOPS) {
+  if (proximity <= 0) return { position: 0, lift: 0 };
+  if (proximity >= 1) return { position: 1, lift: 0 };
+  const scaled = proximity * hops;
+  const step = Math.floor(scaled);
+  const t = Math.min(1, (scaled - step) / AIR_FRACTION);
+  const eased = t * t * (3 - 2 * t);
+  return { position: (step + eased) / hops, lift: Math.sin(Math.PI * t) };
+}
