@@ -26,9 +26,13 @@ The repository currently holds the Kiro template (steering, specs, hooks), MIT l
       visibility.js          # tab/window leave and return
       pocong.js              # proximity, approach/retreat, scare
       settings.js            # durations and persistence
+      audio.js               # unlock on gesture, synthesized scare sting
     assets/
       pocong.svg             # or similar visual
-      audio/                 # short scare sting
+      fonts/                 # self-hosted, OFL-licensed
+  tests/                     # node --test unit tests for pure logic
+  docs/
+    PRD.md                   # product requirements
 ```
 
 If Vite or a light framework is introduced, keep source under `src/`, keep `.kiro/` at the repo root, and put build output in `dist/` (already gitignored).

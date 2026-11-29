@@ -60,7 +60,9 @@ Do not use “tick minus one second” as the only source of truth. Store a targ
 
 ## Pocong proximity
 
-Choose a clear approach duration, for example **20–40 seconds** from 0 to 1 while the user is away. Document the chosen value in a named constant. Retreat can be faster (for example half that time). Advance proximity on a `requestAnimationFrame` or equivalent clock, based on elapsed time, not on a fixed step per frame only (so it stays consistent if the frame rate changes).
+Constants (named, in `pocong.js`): `GRACE_MS = 2000` before approach starts, `APPROACH_MS = 30000` for 0 to 1, `RETREAT_MS = 12000` for 1 to 0. Retreat is faster than approach.
+
+Proximity is derived from timestamps (when the user left, when they returned, and the proximity at those moments), not from per-frame steps. This keeps it correct while `requestAnimationFrame` is paused in a hidden tab. If arrival time passed while hidden, process the arrival when the tab becomes visible. Advance proximity on a `requestAnimationFrame` or equivalent clock, based on elapsed time, not on a fixed step per frame only (so it stays consistent if the frame rate changes).
 
 On arrival (`proximity === 1` during running focus):
 
@@ -93,7 +95,7 @@ Do not persist secrets. In-progress countdown may reset on reload (allowed by Re
 
 ## Audio and motion
 
-- Unlock or prime audio on the first Start (or another explicit gesture).
+- `audio.js` owns sound. Default is a synthesized Web Audio sting (no asset file). Create or resume the `AudioContext` on the first Start click.
 - Keep the scare sting short (well under two seconds).
 - If `prefers-reduced-motion: reduce`, skip or soften the jump-scare animation; still update text state and try the sound if already unlocked.
 - Avoid rapid full-screen flashing.
@@ -106,7 +108,7 @@ Do not persist secrets. In-progress countdown may reset on reload (allowed by Re
 
 ## Testing strategy
 
-No test framework is required at the start. Before calling the app done, manually verify:
+Pure logic (`timer.js`, `settings.js`, proximity math) takes time as an injected argument and is unit-tested with `node --test` (no dependencies), under `tests/`. Before calling the app done, also manually verify:
 
 - Start, pause, resume, reset, and expire for focus and both breaks
 - Long break appears after 4 successful focuses; a disturbed session does not count
@@ -117,7 +119,7 @@ No test framework is required at the start. Before calling the app done, manuall
 - Phone-width layout remains usable
 - Reduced-motion path still communicates disturbed state
 
-Optional later: unit-test the timer and proximity math if a test runner is added.
+Also verify: a blur shorter than the grace period does nothing; arrival while the tab is hidden shows the scare on return.
 
 ## Deployment
 

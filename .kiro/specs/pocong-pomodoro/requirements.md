@@ -78,6 +78,8 @@ This document states required behavior in EARS notation. Implementation details 
 4. WHEN a focus session is active and the user returns before the pocong arrives THE SYSTEM SHALL gradually decrease proximity (retreat). Retreat may be faster than approach, but SHALL still be animated, not a pop.
 5. WHEN the user pauses or resets during an approach THE SYSTEM SHALL stop approaching. On reset, proximity SHALL return to the resting position.
 6. THE SYSTEM SHALL treat both a hidden tab (Page Visibility) and a lost window focus as "leave" events during focus.
+7. WHEN the user leaves during a focus session THE SYSTEM SHALL wait a short grace period (2 seconds) before the pocong starts approaching, so a momentary blur does not trigger it. Returning within the grace period SHALL have no effect.
+8. WHEN the user pauses a focus session while the pocong is approaching THE SYSTEM SHALL freeze proximity at its current value. WHEN the session is resumed and the user is on the page THE SYSTEM SHALL retreat the pocong.
 
 ### Requirement 7: Arrival, jump-scare, and disturbed state
 
@@ -90,7 +92,9 @@ This document states required behavior in EARS notation. Implementation details 
 3. THE SYSTEM SHALL make the disturbed state visible in the UI (label or equivalent), not only in a console log.
 4. THE SYSTEM SHALL start sound only after the user has gestured in the page (for example, pressing Start), so the scare is not blocked silently by autoplay policy. IF audio cannot play THE SYSTEM SHALL still show the visual scare and the disturbed state.
 5. WHEN the user prefers reduced motion THE SYSTEM SHALL reduce or skip violent motion and still communicate arrival with text (and audio if allowed).
-6. THE SYSTEM SHALL keep the scare stylized and brief. It SHALL NOT use flashing patterns that are likely to be harmful.
+6. THE SYSTEM SHALL keep the scare stylized and brief (under about 1.5 seconds). It SHALL NOT use flashing patterns that are likely to be harmful.
+7. IF the pocong's arrival time passes while the tab is hidden THE SYSTEM SHALL mark the session disturbed and show the scare when the page becomes visible again, not while it is hidden.
+8. WHEN a focus session is disturbed THE SYSTEM SHALL return to a ready-to-start focus state (no automatic break) once the user presses Start or Reset.
 
 ### Requirement 8: Presentation and responsiveness
 
