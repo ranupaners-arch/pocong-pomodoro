@@ -66,21 +66,6 @@
   text-align: center;
 }
 
-.app__eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  color: var(--accent);
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-}
-
-.app__flower {
-  opacity: 0.9;
-}
-
 .app__title {
   font-family: var(--font-display);
   font-weight: 700;
@@ -125,27 +110,6 @@
 
 .ties {
   text-align: center;
-}
-
-.ties__head {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-}
-
-.ties__title {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.ties__caption {
-  color: var(--text-muted);
-  font-size: 0.8125rem;
 }
 
 .ties__list {
@@ -217,11 +181,11 @@
 
 .timer__status {
   color: var(--text-muted);
-  /* two lines reserved so a longer message never moves the layout; the text sits in the middle */
+  /* a line is always reserved, so a message never moves the layout */
   display: grid;
   align-content: center;
-  min-height: 3em;
-  font-size: 0.9375rem;
+  min-height: 1.6em;
+  font-size: 1rem;
 }
 
 .intention {
@@ -471,8 +435,7 @@
 }
 
 @media (max-height: 640px) {
-  .intention__label,
-  .ties__title {
+  .intention__label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -483,10 +446,6 @@
 
   .ties__name {
     display: none;
-  }
-
-  .timer__status {
-    min-height: 2.6em;
   }
 
   .timer__digits {

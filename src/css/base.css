@@ -1,10 +1,10 @@
 /* Theme tokens and base typography. Dark, readable, one accent palette. */
 :root {
-  --bg: #0a0e0c;          /* tanah basah, malam */
-  --bg-elevated: #121a15;
-  --border: #33403a;
+  --bg: #070505;          /* hampir hitam */
+  --bg-elevated: #110c0c;
+  --border: #3b2a2a;
   --text: #efe8d4;        /* kain kafan */
-  --text-muted: #aaa691;
+  --text-muted: #b3a994;
   --accent: #d98a5f;      /* sogan, warna batik */
   --danger: #ec7a86;      /* terganggu */
   --focus-ring: #f2d98a;
@@ -41,8 +41,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse at 50% 0%, #17261d 0%, transparent 60%),
-    url("../assets/kawung.svg"),
+    radial-gradient(ellipse at 50% 0%, #2a0a10 0%, transparent 55%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -85,4 +84,30 @@ p {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Blood, kept stylized: drips from the top edge and two stains. Static, behind everything,
+   no animation. z-index -1 keeps them above the page background but below all content. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(7rem, 24vh, 13rem);
+  background: url("../assets/blood-drips.svg") top left / clamp(320px, 30vw, 520px) auto repeat-x;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    url("../assets/blood-splatter.svg") left -3rem bottom 14% / 13rem auto no-repeat,
+    url("../assets/blood-splatter.svg") right -4rem top 38% / 15rem auto no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: -1;
 }

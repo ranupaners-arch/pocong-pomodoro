@@ -67,23 +67,23 @@ let intention = ''; // chosen at Start, shown while the session runs
 const focusRunning = (s) => s.status === 'running' && s.phase === 'focus';
 
 function statusText(s) {
-  if (s.status === 'disturbed') return 'Dia sampai. Sesi ini terganggu.';
+  if (s.status === 'disturbed') return 'Dia sampai. Terganggu.';
   if (s.event === 'focusCompleted') {
     return s.phase === 'longBreak'
-      ? 'Ikatan terakhir terlepas. Dia tenang. Istirahatlah lebih lama.'
-      : 'Satu ikatan terlepas. Dia mundur ke sudut, kamu istirahat.';
+      ? 'Semua ikatan terlepas. Istirahat panjang.'
+      : 'Satu ikatan terlepas.';
   }
-  if (s.event === 'breakEnded') return 'Istirahat habis. Apa niatmu berikutnya?';
-  if (s.status === 'paused') return 'Dijeda. Dia berhenti melompat, tapi belum pergi.';
+  if (s.event === 'breakEnded') return 'Istirahat habis.';
+  if (s.status === 'paused') return 'Dijeda.';
   if (focusRunning(s) && presence.isAway() && pocong.direction === 'approach') {
-    return 'Kamu pergi. Dia mulai melompat ke arahmu.';
+    return 'Kamu pergi. Dia melompat.';
   }
-  if (focusRunning(s) && pocong.proximity > 0) return 'Kamu kembali. Dia mundur, pelan-pelan.';
+  if (focusRunning(s) && pocong.proximity > 0) return 'Dia mundur.';
   if (s.status === 'running') {
-    if (s.phase === 'focus' && intention) return `Fokus pada “${intention}”. Dia menunggu di sudut.`;
-    return s.phase === 'focus' ? 'Dia menunggu di sudut. Tetap di halaman.' : 'Istirahat. Dia tidak mengikutimu.';
+    if (s.phase === 'focus' && intention) return `“${intention}”`;
+    return s.phase === 'focus' ? 'Dia menunggu.' : 'Istirahat.';
   }
-  return s.phase === 'focus' ? 'Tulis niatmu, lalu tekan Mulai.' : 'Istirahat menunggu. Tekan Mulai.';
+  return s.phase === 'focus' ? 'Tekan Mulai.' : 'Tekan Mulai.';
 }
 
 function primaryLabel(s) {
@@ -114,7 +114,7 @@ function hideInterruptPrompt() {
 }
 
 function showInterruptPrompt(awayMs) {
-  el.interruptText.textContent = `Kamu pergi ${formatDuration(awayMs)}. Dari mana gangguannya?`;
+  el.interruptText.textContent = `Pergi ${formatDuration(awayMs)}. Kenapa?`;
   el.interrupt.hidden = false;
   clearTimeout(interruptTimer);
   interruptTimer = setTimeout(hideInterruptPrompt, 12_000); // never nag: it goes away on its own
@@ -141,7 +141,7 @@ function render() {
   el.interruptions.textContent =
     interruptions.self + interruptions.external === 0
       ? ''
-      : `Pergi karena diri sendiri: ${interruptions.self} · karena gangguan luar: ${interruptions.external}`;
+      : `Gangguan: diri ${interruptions.self} · luar ${interruptions.external}`;
   el.timer.classList.toggle('is-disturbed', state.status === 'disturbed');
   // Editable only when no session is in progress (a disturbed task can be retried as is).
   el.intention.disabled = state.status === 'running' || state.status === 'paused';
@@ -240,7 +240,7 @@ for (const preset of PRESETS) {
   button.textContent = preset.label;
   button.addEventListener('click', () => {
     for (const [field, minutes] of Object.entries(preset.durations)) el.form.elements[field].value = minutes;
-    showMessage('Terisi. Tekan Simpan untuk memakainya.', 'ok');
+    showMessage('Terisi. Tekan Simpan.', 'ok');
   });
   presetsBox.append(button);
 }
@@ -263,7 +263,7 @@ el.form.addEventListener('submit', (event) => {
   const result = parseDurations(input);
   if (!result.ok) {
     fillForm(); // keep the last valid values
-    showMessage('Isi menit sebagai angka bulat 1 sampai 180.', 'error');
+    showMessage('Isi angka bulat 1 sampai 180.', 'error');
     return;
   }
   durations = result.durations;
