@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Timer Pomodoro bertema pocong. Tetap di halaman, atau pocong mendekat." />
+    <meta name="description" content="Timer Pomodoro bertema pocong. Selama fokus, pergi dari halaman dan pocong melompat mendekat." />
     <title>Pocong Pomodoro</title>
     <link rel="icon" href="src/assets/pocong.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="src/css/base.css" />
@@ -18,7 +18,7 @@
     <main class="app">
       <header class="app__header">
         <h1 class="app__title">Pocong Pomodoro</h1>
-        <p class="app__tagline">Tetap di halaman. Jangan biarkan pocong mendekat.</p>
+        <p class="app__tagline">Selama kamu fokus, pocong menunggu di sudut. Pergi dari halaman ini, dan dia melompat mendekat.</p>
       </header>
 
       <nav class="phases" aria-label="Fase sesi">
@@ -41,7 +41,7 @@
       <section class="timer" id="timer" aria-labelledby="phase-label">
         <p class="timer__phase" id="phase-label">Fokus</p>
         <p class="timer__digits" id="digits" role="timer" aria-live="off">25:00</p>
-        <p class="timer__status" id="status" role="status">Siap fokus? Tekan Mulai.</p>
+        <p class="timer__status" id="status" role="status">Tulis niatmu, lalu tekan Mulai.</p>
 
         <div class="interrupt" id="interrupt" role="group" aria-labelledby="interrupt-text" hidden>
           <p class="interrupt__text" id="interrupt-text"></p>
@@ -111,7 +111,7 @@
 
     <div class="scare" id="scare" role="alert" hidden>
       <img class="scare__pocong" src="src/assets/pocong-face.svg" alt="" width="200" height="260" />
-      <p class="scare__text">Pocong sudah sampai.<br />Sesi terganggu.</p>
+      <p class="scare__text">Dia sudah sampai.<br />Sesi terganggu.</p>
     </div>
 
     <script type="module" src="src/js/main.js"></script>

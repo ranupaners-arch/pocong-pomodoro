@@ -186,18 +186,23 @@ Rincian EARS ada di `requirements.md` (Requirement 1 sampai 10). Tambahan yang d
 - Scare: pocong memenuhi sebagian layar sekitar 0,6 sampai 1,2 detik, vignette gelap, getaran ringan, lalu mereda ke status terganggu.
 - `prefers-reduced-motion: reduce`: ganti hop dan getaran dengan fade/perubahan skala sederhana; scare menjadi kartu teks "Pocong sudah sampai. Sesi terganggu." Status tetap terbaca.
 
-### 10.4 Salinan teks (draf, bilingual)
+### 10.4 Salinan teks
+
+Satu suara: pocong disebut "dia" setelah diperkenalkan di tagline. Kalimat pendek, konkret, tanpa seruan kosong.
 
 | Konteks | Teks |
 | --- | --- |
-| Tagline | "Tetap di halaman. Jangan biarkan pocong mendekat." |
-| Idle | "Siap fokus? Tekan Mulai." |
-| Fokus aktif | "Fokus. Pocong menunggu di sudut." |
-| Pergi | "Kamu pergi... pocong mulai mendekat." |
-| Kembali | "Kamu kembali. Pocong mundur." |
-| Tiba | "Pocong sudah sampai. Sesi terganggu." |
-| Istirahat | "Istirahat dulu. Pocong tidak ikut." |
-| Selesai | "Sesi selesai. Pocong pulang." |
+| Tagline | "Selama kamu fokus, pocong menunggu di sudut. Pergi dari halaman ini, dan dia melompat mendekat." |
+| Idle | "Tulis niatmu, lalu tekan Mulai." |
+| Fokus aktif | "Dia menunggu di sudut. Tetap di halaman." |
+| Pergi | "Kamu pergi. Dia mulai melompat ke arahmu." |
+| Kembali | "Kamu kembali. Dia mundur, pelan-pelan." |
+| Dijeda | "Dijeda. Dia berhenti melompat, tapi belum pergi." |
+| Tiba | "Dia sampai. Sesi ini terganggu." |
+| Fokus selesai | "Satu ikatan terlepas. Dia mundur ke sudut, kamu istirahat." |
+| Ikatan terakhir | "Ikatan terakhir terlepas. Dia tenang. Istirahatlah lebih lama." |
+| Istirahat | "Istirahat. Dia tidak mengikutimu." |
+| Istirahat habis | "Istirahat habis. Apa niatmu berikutnya?" |
 
 ## 11. Arsitektur dan teknologi
 

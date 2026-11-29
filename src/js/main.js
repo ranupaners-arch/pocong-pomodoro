@@ -67,23 +67,23 @@ let intention = ''; // chosen at Start, shown while the session runs
 const focusRunning = (s) => s.status === 'running' && s.phase === 'focus';
 
 function statusText(s) {
-  if (s.status === 'disturbed') return 'Pocong sudah sampai. Sesi terganggu.';
+  if (s.status === 'disturbed') return 'Dia sampai. Sesi ini terganggu.';
   if (s.event === 'focusCompleted') {
     return s.phase === 'longBreak'
-      ? 'Ikatan terakhir terlepas. Pocong tenang. Istirahat panjang.'
-      : 'Satu ikatan terlepas. Istirahat dulu.';
+      ? 'Ikatan terakhir terlepas. Dia tenang. Istirahatlah lebih lama.'
+      : 'Satu ikatan terlepas. Dia mundur ke sudut, kamu istirahat.';
   }
-  if (s.event === 'breakEnded') return 'Istirahat selesai. Siap fokus lagi?';
-  if (s.status === 'paused') return 'Dijeda.';
+  if (s.event === 'breakEnded') return 'Istirahat habis. Apa niatmu berikutnya?';
+  if (s.status === 'paused') return 'Dijeda. Dia berhenti melompat, tapi belum pergi.';
   if (focusRunning(s) && presence.isAway() && pocong.direction === 'approach') {
-    return 'Kamu pergi... pocong mulai mendekat.';
+    return 'Kamu pergi. Dia mulai melompat ke arahmu.';
   }
-  if (focusRunning(s) && pocong.proximity > 0) return 'Kamu kembali. Pocong mundur.';
+  if (focusRunning(s) && pocong.proximity > 0) return 'Kamu kembali. Dia mundur, pelan-pelan.';
   if (s.status === 'running') {
-    if (s.phase === 'focus' && intention) return `Fokus pada “${intention}”. Pocong menunggu di sudut.`;
-    return s.phase === 'focus' ? 'Fokus. Pocong menunggu di sudut.' : 'Istirahat dulu. Pocong tidak ikut.';
+    if (s.phase === 'focus' && intention) return `Fokus pada “${intention}”. Dia menunggu di sudut.`;
+    return s.phase === 'focus' ? 'Dia menunggu di sudut. Tetap di halaman.' : 'Istirahat. Dia tidak mengikutimu.';
   }
-  return s.phase === 'focus' ? 'Siap fokus? Tekan Mulai.' : 'Siap istirahat? Tekan Mulai.';
+  return s.phase === 'focus' ? 'Tulis niatmu, lalu tekan Mulai.' : 'Istirahat menunggu. Tekan Mulai.';
 }
 
 function primaryLabel(s) {
@@ -153,7 +153,7 @@ function render() {
     if (current) item.setAttribute('aria-current', 'true');
     else item.removeAttribute('aria-current');
   });
-  if (focusRunning(state) && presence.isAway()) document.title = `Pocong mendekat! · ${time}`;
+  if (focusRunning(state) && presence.isAway()) document.title = `Kembali! Dia melompat · ${time}`;
   else if (state.status === 'disturbed') document.title = 'Terganggu · Pocong Pomodoro';
   else document.title = state.status === 'stopped' ? 'Pocong Pomodoro' : `${time} · ${PHASE_LABEL[state.phase]}`;
 }
