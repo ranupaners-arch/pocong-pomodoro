@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "spec-consistency-reminder",
+      "description": "After the agent saves app source files, check the change against the Pocong Pomodoro spec and steering. Agent hooks consume Kiro credits; disable or edit this hook in Kiro if it is too noisy.",
+      "trigger": "PostFileSave",
+      "matcher": "(index\\.html|src/.*\\.(html|css|js|ts|tsx|svg)|style\\.css|main\\.(js|ts))$",
+      "action": {
+        "type": "agent",
+        "prompt": "A source file was just saved. Briefly check that the change still matches .kiro/specs/pocong-pomodoro/requirements.md and .kiro/steering/ (product.md, tech.md, structure.md). Flag any drift from the agreed rules: focus/break durations and controls, pocong approach only during an active focus session, retreat on return, subtle jump-scare plus disturbed state on arrival, dark readable UI, client-side only, no secrets, and do not gitignore .kiro. Do not rewrite unrelated files. If the change is consistent, say so in one short sentence and continue."
+      },
+      "enabled": true
+    }
+  ]
+}

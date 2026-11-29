@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+out/
+.vite/
+*.local
+
+# Logs and coverage
+*.log
+npm-debug.log*
+coverage/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+
+# Do NOT ignore .kiro/ or any of its subfolders.
+# The /.kiro directory must stay in the public repo for Kiroween submission.
