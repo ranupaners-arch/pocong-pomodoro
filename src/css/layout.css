@@ -151,8 +151,6 @@
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  /* a second inner line, like the border of a batik cloth */
-  box-shadow: inset 0 0 0 5px var(--bg-elevated), inset 0 0 0 6px var(--border);
 }
 
 .timer.is-disturbed {
