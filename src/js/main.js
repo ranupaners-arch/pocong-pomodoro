@@ -25,6 +25,7 @@ import {
   loadInterruptions,
   saveInterruptions,
   parseDurations,
+  PRESETS,
 } from './settings.js';
 
 const storage = window.localStorage;
@@ -228,6 +229,20 @@ function fillForm() {
 function showMessage(text, kind) {
   el.message.textContent = text;
   el.message.dataset.kind = kind;
+}
+
+// Presets fill the fields; nothing changes until the user presses Simpan.
+const presetsBox = document.getElementById('presets');
+for (const preset of PRESETS) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn btn--small';
+  button.textContent = preset.label;
+  button.addEventListener('click', () => {
+    for (const [field, minutes] of Object.entries(preset.durations)) el.form.elements[field].value = minutes;
+    showMessage('Terisi. Tekan Simpan untuk memakainya.', 'ok');
+  });
+  presetsBox.append(button);
 }
 
 el.form.addEventListener('submit', (event) => {
