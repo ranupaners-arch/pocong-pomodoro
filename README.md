@@ -4,21 +4,22 @@ A spooky focus timer inspired by the **pocong**, a shrouded ghost from Indonesia
 
 **Kiroween 2026** entry — category **Costume Contest** (Indonesian horror theme). Eligible for **Best Student Project: Costume Contest**.
 
-> **Repo status:** this repository is a **Kiro-ready template and specification**, not a finished app. The owner will implement the app in **Kiro** (IDE or CLI) by following `.kiro/`. The placeholder `index.html` is an empty skeleton on purpose.
+> **Repo status:** the app is implemented (timer, settings, session counts, pocong approach and retreat, jump-scare, disturbed state). Remaining before submission: public deploy URL, demo video, and the Kiro write-up. Product details are in [`docs/PRD.md`](docs/PRD.md).
 
 ---
 
-**ID:** Timer fokus bertema horor Indonesia. Selama sesi fokus, kalau kamu pindah tab atau window, pocong pelan-pelan mendekat. Balik fokus, dia mundur. Kalau sampai dekat: jump-scare halus + suara, sesi ditandai terganggu. Repo ini baru berisi template + rincian; app-nya dikerjakan sendiri di Kiro.
+**ID:** Timer fokus bertema horor Indonesia. Selama sesi fokus, kalau kamu pindah tab atau window, pocong pelan-pelan mendekat. Balik fokus, dia mundur. Kalau sampai dekat: jump-scare halus + suara, sesi ditandai terganggu. App-nya sudah berjalan; sisa: URL publik, video demo, dan write-up.
 
-## Planned features
+## Features
 
 - Pomodoro timer: **25 minutes** focus, **5 minutes** short break, **15 minutes** long break (long break after every 4 completed focus sessions)
 - Start, pause, resume, and reset
 - Adjustable durations, persisted in the browser
 - Session counter (completed focus sessions; disturbed sessions are counted separately)
 - Pocong visual in a screen corner
-- During **focus** only: leaving the tab or window makes the pocong approach; returning makes it retreat
-- If the pocong reaches the user: subtle jump-scare, short sound, session marked **disturbed**
+- During **focus** only: leaving the tab or window makes the pocong approach (after a 2 s grace period, about 30 s to arrive); returning makes it retreat (about 12 s)
+- If the pocong reaches the user: subtle jump-scare (about 1.4 s), short synthesized sound, session marked **disturbed**
+- `prefers-reduced-motion`: no hop, zoom, or shake; arrival is shown as a text card
 - Dark UI, spooky but readable typography, smooth motion, mobile-friendly
 - Client-side only — no backend, no accounts, no secrets
 
@@ -27,10 +28,12 @@ A spooky focus timer inspired by the **pocong**, a shrouded ghost from Indonesia
 Default (documented in `.kiro/steering/tech.md`, changeable in Kiro if needed):
 
 - Static web app: **vanilla HTML, CSS, and JavaScript**
-- Optional lightweight dev server (for example Vite) if you want one later
+- No build step and no dependencies. `npm` is only used for scripts
 - Browser **Page Visibility API** (and focus/blur) for tab/window changes
 - `localStorage` for settings and session counts
-- Static hosting later (for example GitHub Pages)
+- Web Audio for the scare sound (no audio files)
+- `node --test` for unit tests of the pure logic
+- Static hosting (for example GitHub Pages)
 
 Do not add a backend or commit secrets.
 
@@ -44,7 +47,10 @@ Do not add a backend or commit secrets.
 | `.kiro/steering/` | Persistent product, stack, and structure guidance for Kiro |
 | `.kiro/specs/pocong-pomodoro/` | Spec-driven plan: `requirements.md`, `design.md`, `tasks.md` |
 | `.kiro/hooks/` | Example agent hook (spec-consistency reminder) |
-| `index.html` | Empty placeholder entry file — implement in Kiro |
+| `index.html` | App entry |
+| `src/` | `css/` theme and motion, `js/` modules (timer, visibility, pocong, settings, audio, main), `assets/` |
+| `tests/` | Unit tests for timer, settings, visibility, and pocong logic |
+| `docs/PRD.md` | Product requirements document |
 
 **Do not add `.kiro` or its subfolders to `.gitignore`.** The `/.kiro` directory at the repo root must remain visible in the public GitHub repository. That is a Kiroween submission requirement.
 
@@ -86,16 +92,16 @@ Follow .kiro/specs/pocong-pomodoro/ (requirements, design, tasks) and .kiro/stee
 Work through tasks.md in order. Do not ignore or delete .kiro. Do not add a backend or secrets.
 ```
 
-### 4. Run it locally (after the app exists)
+### 4. Run it locally
 
-Until the app is implemented, opening `index.html` only shows a blank placeholder.
+```bash
+npm run serve      # python3 -m http.server 8000, then open http://localhost:8000
+npm test           # unit tests, no dependencies to install
+```
 
-After you have a real UI:
+Use a local server (not `file://`) because the app uses ES modules.
 
-- If the app is plain static files: open `index.html` or serve the folder, for example `python3 -m http.server` or `npx serve`.
-- If you later add Vite or another bundler: follow the scripts you add (typically `npm install` and `npm run dev`).
-
-Prefer a local server once you use ES modules or audio files, so the browser can load them correctly.
+Quick way to see the scare: start a focus session and switch to another tab for about 35 seconds.
 
 ### 5. Deploy (before submission)
 
