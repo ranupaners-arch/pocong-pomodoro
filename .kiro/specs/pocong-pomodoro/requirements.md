@@ -150,3 +150,14 @@ This document states required behavior in EARS notation. Implementation details 
 3. THE SYSTEM SHALL NOT untie anything for a disturbed session.
 4. WHEN the long break ends THE SYSTEM SHALL show all items tied again for the new cycle.
 5. THE SYSTEM SHALL expose each item's tied or untied state to assistive technology as text, not only by color or shape.
+
+### Requirement 13: Interruption note
+
+**User Story:** As a student, I want to note why I left during focus, so that I can see whether my distractions come from me or from outside, as the original Pomodoro technique suggests.
+
+#### Acceptance Criteria
+
+1. WHEN the user returns during a running focus session after being away longer than the grace period THE SYSTEM SHALL offer two choices (own distraction, outside interruption) and a way to skip.
+2. THE SYSTEM SHALL NOT block the timer or require an answer, and SHALL dismiss the prompt on its own after a short time.
+3. WHEN the user answers THE SYSTEM SHALL add one to the matching tally and persist the tallies in `localStorage`.
+4. THE SYSTEM SHALL include the tallies in the counts reset.

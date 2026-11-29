@@ -13,6 +13,7 @@ import {
   formatTime,
   cycleProgress,
   CYCLE_SLOTS,
+  formatDuration,
 } from '../src/js/timer.js';
 
 const MIN = 60_000;
@@ -174,4 +175,12 @@ test('cycleProgress: a disturbed focus leaves the ties as they were', () => {
   s = tick(s, D, (t += 5 * MIN));
   s = markDisturbed(start(s, D, t));
   assert.equal(cycleProgress(s), 1);
+});
+
+test('formatDuration reads naturally', () => {
+  assert.equal(formatDuration(14_000), '14 detik');
+  assert.equal(formatDuration(0), '0 detik');
+  assert.equal(formatDuration(60_000), '1 menit');
+  assert.equal(formatDuration(125_000), '2 menit 5 detik');
+  assert.equal(formatDuration(-5), '0 detik');
 });

@@ -43,6 +43,15 @@
         <p class="timer__digits" id="digits" role="timer" aria-live="off">25:00</p>
         <p class="timer__status" id="status" role="status">Siap fokus? Tekan Mulai.</p>
 
+        <div class="interrupt" id="interrupt" role="group" aria-labelledby="interrupt-text" hidden>
+          <p class="interrupt__text" id="interrupt-text"></p>
+          <div class="interrupt__actions">
+            <button type="button" class="btn btn--small" data-kind="self">Dari diriku</button>
+            <button type="button" class="btn btn--small" data-kind="external">Dari luar</button>
+            <button type="button" class="btn btn--small btn--ghost" data-kind="skip">Lewati</button>
+          </div>
+        </div>
+
         <label class="intention" for="intention">
           <span class="intention__label">Niat</span>
           <input id="intention" class="intention__input" type="text" maxlength="80" autocomplete="off"
@@ -65,6 +74,8 @@
           <span class="counts__value" data-count="disturbed">0</span>
         </p>
       </section>
+
+      <p class="interruptions" id="interruptions" aria-live="off"></p>
 
       <details class="settings">
         <summary>Pengaturan durasi</summary>
