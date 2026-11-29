@@ -54,6 +54,13 @@ This document states required behavior in EARS notation. Implementation details 
 3. IF the user enters a non-positive or non-numeric duration THE SYSTEM SHALL reject the change and keep the last valid value.
 4. WHEN durations are changed during an active session THE SYSTEM SHALL apply the new duration from the next started session, or document and implement one consistent rule (do not silently change the remaining time without a clear UI).
 
+### Requirement 4a: Duration presets
+
+#### Acceptance Criteria
+
+1. THE SYSTEM SHALL offer presets (25/5/15 and 50/10/20) that fill the duration fields without saving them.
+2. THE SYSTEM SHALL NOT claim that any duration is scientifically proven.
+
 ### Requirement 5: Session counting
 
 **User Story:** As a user, I want to see how many focus sessions I finished and how many were disturbed, so that I can tell whether I actually stayed focused.

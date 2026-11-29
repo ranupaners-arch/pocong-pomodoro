@@ -10,6 +10,7 @@ import {
   saveCounts,
   loadInterruptions,
   saveInterruptions,
+  PRESETS,
 } from '../src/js/settings.js';
 
 function fakeStorage(initial = {}) {
@@ -95,4 +96,11 @@ test('interruption tallies round-trip and fall back on bad data', () => {
     self: 0,
     external: 0,
   });
+});
+
+test('every preset is valid and has a unique id', () => {
+  for (const preset of PRESETS) {
+    assert.deepEqual(parseDurations(preset.durations), { ok: true, durations: preset.durations }, preset.id);
+  }
+  assert.equal(new Set(PRESETS.map((p) => p.id)).size, PRESETS.length);
 });

@@ -15,6 +15,12 @@ export const DEFAULT_COUNTS = { successful: 0, disturbed: 0 };
 // Why the user left during focus, as in Cirillo's internal vs external interruptions.
 export const DEFAULT_INTERRUPTIONS = { self: 0, external: 0 };
 
+// Presets only fill the form. 25/5/15 is the classic rhythm; 50/10/20 suits longer, deeper work.
+export const PRESETS = [
+  { id: 'classic', label: 'Klasik 25 / 5 / 15', durations: { focus: 25, shortBreak: 5, longBreak: 15 } },
+  { id: 'long', label: 'Panjang 50 / 10 / 20', durations: { focus: 50, shortBreak: 10, longBreak: 20 } },
+];
+
 const DURATION_FIELDS = ['focus', 'shortBreak', 'longBreak'];
 
 // Returns an integer within range, or null when the value is not acceptable.
