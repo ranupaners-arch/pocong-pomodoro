@@ -1,25 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 240" role="img" aria-label="Pocong">
   <title>Pocong</title>
-  <!-- Shrouded figure: tied at head, neck, and feet -->
+  <!-- Original artwork (MIT, same as the repo). Stylized shrouded figure: tied at head, neck, and feet. -->
   <defs>
     <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#cfc8b4"/>
-      <stop offset=".5" stop-color="#f1ecdc"/>
-      <stop offset="1" stop-color="#b9b19a"/>
+      <stop offset="0" stop-color="#a39b84"/>
+      <stop offset=".45" stop-color="#e2dbc6"/>
+      <stop offset="1" stop-color="#8f8771"/>
     </linearGradient>
+    <linearGradient id="grime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3322" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3b3322" stop-opacity=".6"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffe9b0" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="body">
+      <path id="shape" d="M60 6 C73 6 82 16 82 31 C82 41 78 47 76 53 C93 63 100 92 100 132 C100 176 94 208 90 224 L84 218 L78 230 L70 220 L62 232 L54 221 L46 231 L38 219 L31 227 L28 222 C24 208 20 176 20 132 C20 92 27 63 44 53 C42 47 38 41 38 31 C38 16 47 6 60 6 Z"/>
+    </clipPath>
   </defs>
-  <ellipse cx="60" cy="232" rx="34" ry="6" fill="#000" opacity=".45"/>
-  <path d="M60 4 C74 4 84 14 84 30 C84 40 80 46 78 52 C96 62 104 90 104 130 C104 180 96 214 90 226 C80 232 40 232 30 226 C24 214 16 180 16 130 C16 90 24 62 42 52 C40 46 36 40 36 30 C36 14 46 4 60 4 Z" fill="url(#cloth)" stroke="#6f6a58" stroke-width="2"/>
-  <!-- ties -->
-  <path d="M40 8 Q60 -2 80 8" fill="none" stroke="#6f6a58" stroke-width="3"/>
-  <path d="M40 54 Q60 62 80 54" fill="none" stroke="#6f6a58" stroke-width="3"/>
-  <path d="M32 222 Q60 230 88 222" fill="none" stroke="#6f6a58" stroke-width="3"/>
-  <!-- face -->
-  <ellipse cx="49" cy="30" rx="5" ry="7" fill="#0b0f12"/>
-  <ellipse cx="71" cy="30" rx="5" ry="7" fill="#0b0f12"/>
-  <ellipse cx="60" cy="43" rx="3" ry="4" fill="#0b0f12" opacity=".7"/>
-  <!-- cloth folds -->
-  <path d="M60 70 C58 120 62 170 60 220" fill="none" stroke="#6f6a58" stroke-width="1.5" opacity=".5"/>
-  <path d="M40 90 C38 140 42 190 40 224" fill="none" stroke="#6f6a58" stroke-width="1.5" opacity=".35"/>
-  <path d="M80 90 C82 140 78 190 80 224" fill="none" stroke="#6f6a58" stroke-width="1.5" opacity=".35"/>
+
+  <ellipse cx="60" cy="234" rx="38" ry="5" fill="#000" opacity=".5"/>
+
+  <g transform="rotate(-4 60 232)">
+    <use href="#shape" fill="url(#cloth)" stroke="#4d4837" stroke-width="2" stroke-linejoin="round"/>
+
+    <g clip-path="url(#body)">
+      <rect x="0" y="120" width="120" height="120" fill="url(#grime)"/>
+      <!-- stains -->
+      <ellipse cx="46" cy="118" rx="9" ry="16" fill="#5e4a2a" opacity=".3"/>
+      <ellipse cx="78" cy="160" rx="7" ry="20" fill="#4a3a22" opacity=".28"/>
+      <ellipse cx="52" cy="196" rx="12" ry="10" fill="#4a3a22" opacity=".3"/>
+      <!-- folds -->
+      <path d="M60 70 C57 120 62 170 59 222" fill="none" stroke="#4d4837" stroke-width="1.6" opacity=".5"/>
+      <path d="M40 84 C36 140 41 190 38 224" fill="none" stroke="#4d4837" stroke-width="1.4" opacity=".4"/>
+      <path d="M81 84 C85 140 80 190 83 224" fill="none" stroke="#4d4837" stroke-width="1.4" opacity=".4"/>
+      <!-- sunken face -->
+      <ellipse cx="60" cy="33" rx="19" ry="24" fill="#2b281f" opacity=".72"/>
+    </g>
+
+    <!-- head knot with a loose end -->
+    <path d="M42 12 Q60 -2 78 12 Q70 20 60 15 Q50 20 42 12 Z" fill="#cfc7b0" stroke="#4d4837" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M70 14 Q84 12 88 24" fill="none" stroke="#4d4837" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- eyes: hollow sockets with a faint glow -->
+    <circle cx="50" cy="34" r="9" fill="url(#glow)" opacity=".5"/>
+    <circle cx="70" cy="35" r="9" fill="url(#glow)" opacity=".5"/>
+    <ellipse cx="50" cy="32" rx="6.5" ry="9.5" transform="rotate(8 50 32)" fill="#040405"/>
+    <ellipse cx="70" cy="33" rx="6.5" ry="9.5" transform="rotate(-8 70 33)" fill="#040405"/>
+    <circle cx="51" cy="35" r="1.7" fill="#fff4cf"/>
+    <circle cx="69" cy="36" r="1.7" fill="#fff4cf"/>
+    <!-- nose and mouth -->
+    <path d="M57.5 42 L58 45 M62.5 42 L62 45" fill="none" stroke="#040405" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="60" cy="53" rx="4" ry="7.5" fill="#040405"/>
+
+    <!-- ties: neck and feet, with loose ends -->
+    <path d="M37 55 Q60 66 83 55" fill="none" stroke="#4d4837" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M80 58 Q94 68 90 86" fill="none" stroke="#4d4837" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M30 220 Q58 230 88 220" fill="none" stroke="#4d4837" stroke-width="4" stroke-linecap="round"/>
+  </g>
 </svg>
