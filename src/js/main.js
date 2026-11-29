@@ -11,6 +11,7 @@ import {
   markDisturbed,
 } from './timer.js';
 import { createAudio } from './audio.js';
+import { normalizeIntention } from './intention.js';
 import { watchAway } from './visibility.js';
 import { createPocong, resetPocong, advance, setDirection, directionFor, quantize, hopPose } from './pocong.js';
 import { loadDurations, saveDurations, loadCounts, saveCounts, parseDurations } from './settings.js';
@@ -34,6 +35,7 @@ const el = {
   stage: document.querySelector('.stage'),
   timer: document.getElementById('timer'),
   scare: document.getElementById('scare'),
+  intention: document.getElementById('intention'),
 };
 const audio = createAudio();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,6 +44,7 @@ const PHASE_LABEL = { focus: 'Fokus', shortBreak: 'Istirahat', longBreak: 'Istir
 
 let state = createState(durations);
 let pocong = createPocong(Date.now());
+let intention = ''; // chosen at Start, shown while the session runs
 
 const focusRunning = (s) => s.status === 'running' && s.phase === 'focus';
 
@@ -55,6 +58,7 @@ function statusText(s) {
   }
   if (focusRunning(s) && pocong.proximity > 0) return 'Kamu kembali. Pocong mundur.';
   if (s.status === 'running') {
+    if (s.phase === 'focus' && intention) return `Fokus pada “${intention}”. Pocong menunggu di sudut.`;
     return s.phase === 'focus' ? 'Fokus. Pocong menunggu di sudut.' : 'Istirahat dulu. Pocong tidak ikut.';
   }
   return s.phase === 'focus' ? 'Siap fokus? Tekan Mulai.' : 'Siap istirahat? Tekan Mulai.';
@@ -74,6 +78,8 @@ function render() {
   el.primary.textContent = primaryLabel(state);
   el.phaseLabel.textContent = state.status === 'disturbed' ? 'Terganggu' : PHASE_LABEL[state.phase];
   el.timer.classList.toggle('is-disturbed', state.status === 'disturbed');
+  // Editable only when no session is in progress (a disturbed task can be retried as is).
+  el.intention.disabled = state.status === 'running' || state.status === 'paused';
   el.successful.textContent = counts.successful;
   el.disturbed.textContent = counts.disturbed;
   el.phases.forEach((item) => {
@@ -142,6 +148,8 @@ function update(next) {
     counts = { ...counts, successful: counts.successful + 1 };
     saveCounts(storage, counts);
     if (pocong.arrived) pocong = resetPocong(Date.now()); // the timer ended before the pocong got there
+    el.intention.value = ''; // the next pomodoro gets a new task
+    intention = '';
   }
   state = next;
   syncPocong();
@@ -186,6 +194,10 @@ el.primary.addEventListener('click', () => {
   else if (state.status === 'paused') update(resume(state, now));
   else {
     audio.prime(); // user gesture: allowed to start audio
+    if (state.phase === 'focus') {
+      intention = normalizeIntention(el.intention.value);
+      el.intention.value = intention;
+    }
     pocong = resetPocong(now); // a new session always starts with the pocong at rest
     paintPocong();
     update(start(state, durations, now));
