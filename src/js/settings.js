@@ -6,11 +6,14 @@ import { DEFAULT_DURATIONS } from './timer.js';
 export const KEYS = {
   durations: 'pocong-pomodoro.durations',
   counts: 'pocong-pomodoro.counts',
+  interruptions: 'pocong-pomodoro.interruptions',
 };
 export const SCHEMA_VERSION = 1;
 export const MIN_MINUTES = 1;
 export const MAX_MINUTES = 180;
 export const DEFAULT_COUNTS = { successful: 0, disturbed: 0 };
+// Why the user left during focus, as in Cirillo's internal vs external interruptions.
+export const DEFAULT_INTERRUPTIONS = { self: 0, external: 0 };
 
 const DURATION_FIELDS = ['focus', 'shortBreak', 'longBreak'];
 
@@ -78,4 +81,16 @@ export function loadCounts(storage) {
 
 export function saveCounts(storage, counts) {
   return write(storage, KEYS.counts, counts);
+}
+
+export function loadInterruptions(storage) {
+  const data = read(storage, KEYS.interruptions);
+  if (data && validCount(data.self) && validCount(data.external)) {
+    return { self: data.self, external: data.external };
+  }
+  return { ...DEFAULT_INTERRUPTIONS };
+}
+
+export function saveInterruptions(storage, interruptions) {
+  return write(storage, KEYS.interruptions, interruptions);
 }

@@ -7,6 +7,7 @@ import {
   reset,
   tick,
   formatTime,
+  formatDuration,
   applyDurations,
   markDisturbed,
   cycleProgress,
@@ -15,12 +16,21 @@ import {
 import { createAudio } from './audio.js';
 import { normalizeIntention } from './intention.js';
 import { watchAway } from './visibility.js';
-import { createPocong, resetPocong, advance, setDirection, directionFor, quantize, hopPose } from './pocong.js';
-import { loadDurations, saveDurations, loadCounts, saveCounts, parseDurations } from './settings.js';
+import { GRACE_MS, createPocong, resetPocong, advance, setDirection, directionFor, quantize, hopPose } from './pocong.js';
+import {
+  loadDurations,
+  saveDurations,
+  loadCounts,
+  saveCounts,
+  loadInterruptions,
+  saveInterruptions,
+  parseDurations,
+} from './settings.js';
 
 const storage = window.localStorage;
 let durations = loadDurations(storage);
 let counts = loadCounts(storage);
+let interruptions = loadInterruptions(storage);
 
 const el = {
   digits: document.getElementById('digits'),
@@ -40,6 +50,9 @@ const el = {
   intention: document.getElementById('intention'),
   ties: document.querySelectorAll('.ties__item'),
   tiesCaption: document.getElementById('ties-caption'),
+  interrupt: document.getElementById('interrupt'),
+  interruptText: document.getElementById('interrupt-text'),
+  interruptions: document.getElementById('interruptions'),
 };
 const audio = createAudio();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -90,6 +103,33 @@ function renderTies() {
     undone === CYCLE_SLOTS ? 'Semua ikatan terlepas. Pocong tenang.' : `${undone} dari ${CYCLE_SLOTS} ikatan terlepas.`;
 }
 
+// After a real absence (longer than the grace period) the user can say why they left.
+let awayStartedAt = null;
+let interruptTimer = null;
+
+function hideInterruptPrompt() {
+  clearTimeout(interruptTimer);
+  el.interrupt.hidden = true;
+}
+
+function showInterruptPrompt(awayMs) {
+  el.interruptText.textContent = `Kamu pergi ${formatDuration(awayMs)}. Dari mana gangguannya?`;
+  el.interrupt.hidden = false;
+  clearTimeout(interruptTimer);
+  interruptTimer = setTimeout(hideInterruptPrompt, 12_000); // never nag: it goes away on its own
+}
+
+el.interrupt.addEventListener('click', (event) => {
+  const kind = event.target instanceof Element ? event.target.closest('[data-kind]')?.dataset.kind : null;
+  if (!kind) return;
+  if (kind === 'self' || kind === 'external') {
+    interruptions = { ...interruptions, [kind]: interruptions[kind] + 1 };
+    saveInterruptions(storage, interruptions);
+    render();
+  }
+  hideInterruptPrompt();
+});
+
 function render() {
   const time = formatTime(state.remainingMs);
   el.digits.textContent = time;
@@ -97,6 +137,10 @@ function render() {
   el.primary.textContent = primaryLabel(state);
   el.phaseLabel.textContent = state.status === 'disturbed' ? 'Terganggu' : PHASE_LABEL[state.phase];
   renderTies();
+  el.interruptions.textContent =
+    interruptions.self + interruptions.external === 0
+      ? ''
+      : `Pergi karena diri sendiri: ${interruptions.self} · karena gangguan luar: ${interruptions.external}`;
   el.timer.classList.toggle('is-disturbed', state.status === 'disturbed');
   // Editable only when no session is in progress (a disturbed task can be retried as is).
   el.intention.disabled = state.status === 'running' || state.status === 'paused';
@@ -154,6 +198,7 @@ function triggerScare() {
 function checkArrival(now) {
   if (!pocong.arrived || !focusRunning(state) || pocong.arrivedAt >= state.endAt) return;
   // Freeze the clock at the moment of arrival, which may be earlier than `now` in a throttled tab.
+  hideInterruptPrompt();
   state = markDisturbed(tick(state, durations, pocong.arrivedAt));
   counts = { ...counts, disturbed: counts.disturbed + 1 };
   saveCounts(storage, counts);
@@ -204,7 +249,9 @@ el.form.addEventListener('submit', (event) => {
 el.resetCounts.addEventListener('click', () => {
   if (!window.confirm('Reset hitungan berhasil dan terganggu?')) return;
   counts = { successful: 0, disturbed: 0 };
+  interruptions = { self: 0, external: 0 };
   saveCounts(storage, counts);
+  saveInterruptions(storage, interruptions);
   render();
 });
 
@@ -225,6 +272,7 @@ el.primary.addEventListener('click', () => {
 });
 
 el.reset.addEventListener('click', () => {
+  hideInterruptPrompt();
   pocong = resetPocong(Date.now());
   paintPocong();
   update(reset(state, durations));
@@ -252,6 +300,14 @@ document.addEventListener('visibilitychange', () => {
 const presence = watchAway({
   onChange: (away, now) => {
     document.body.dataset.away = String(away);
+    if (away) {
+      awayStartedAt = focusRunning(state) ? now : null;
+    } else {
+      const awayMs = awayStartedAt === null ? 0 : now - awayStartedAt;
+      awayStartedAt = null;
+      // Ask only if the pocong really started moving and the session is still going.
+      if (awayMs > GRACE_MS && focusRunning(state)) showInterruptPrompt(awayMs);
+    }
     syncPocong(now);
     checkArrival(now);
     render();

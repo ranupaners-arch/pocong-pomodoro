@@ -8,6 +8,8 @@ import {
   saveDurations,
   loadCounts,
   saveCounts,
+  loadInterruptions,
+  saveInterruptions,
 } from '../src/js/settings.js';
 
 function fakeStorage(initial = {}) {
@@ -82,4 +84,15 @@ test('blocked storage does not throw', () => {
   assert.equal(saveDurations(blocked, { focus: 1, shortBreak: 1, longBreak: 1 }), false);
   assert.deepEqual(loadCounts(blocked), { successful: 0, disturbed: 0 });
   assert.equal(loadDurations(blocked).focus, 25);
+});
+
+test('interruption tallies round-trip and fall back on bad data', () => {
+  const s = fakeStorage();
+  assert.deepEqual(loadInterruptions(s), { self: 0, external: 0 });
+  saveInterruptions(s, { self: 4, external: 2 });
+  assert.deepEqual(loadInterruptions(s), { self: 4, external: 2 });
+  assert.deepEqual(loadInterruptions(fakeStorage({ [KEYS.interruptions]: '{"v":1,"self":"x","external":1}' })), {
+    self: 0,
+    external: 0,
+  });
 });
