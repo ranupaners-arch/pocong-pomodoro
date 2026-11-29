@@ -32,6 +32,12 @@
         <p class="timer__digits" id="digits" role="timer" aria-live="off">25:00</p>
         <p class="timer__status" id="status" role="status">Siap fokus? Tekan Mulai.</p>
 
+        <label class="intention" for="intention">
+          <span class="intention__label">Niat</span>
+          <input id="intention" class="intention__input" type="text" maxlength="80" autocomplete="off"
+                 placeholder="Apa yang mau kamu selesaikan? (boleh kosong)" />
+        </label>
+
         <div class="controls">
           <button type="button" class="btn btn--primary" id="btn-primary">Mulai</button>
           <button type="button" class="btn" id="btn-reset">Reset</button>

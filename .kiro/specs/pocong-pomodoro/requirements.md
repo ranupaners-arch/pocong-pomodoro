@@ -126,3 +126,15 @@ This document states required behavior in EARS notation. Implementation details 
 
 1. THE SYSTEM'S repository SHALL keep a `/.kiro` directory at the root, including steering, this spec, and hooks, and SHALL NOT list `.kiro` in `.gitignore`.
 2. THE SYSTEM'S repository SHALL remain public and licensed under MIT.
+
+### Requirement 11: Intention (niat)
+
+**User Story:** As a student, I want to name what I am working on before a focus session, so that the session has one clear task, as in the original Pomodoro technique.
+
+#### Acceptance Criteria
+
+1. THE SYSTEM SHALL offer an optional single-line intention field before a focus session starts.
+2. IF the field is empty THE SYSTEM SHALL still start the session with one action.
+3. WHEN a focus session is running or paused THE SYSTEM SHALL show the intention in the status text and SHALL NOT allow editing it.
+4. WHEN a focus session completes successfully THE SYSTEM SHALL clear the field for the next session. WHEN a session is disturbed THE SYSTEM SHALL keep it so the same task can be retried.
+5. THE SYSTEM SHALL limit the intention to 80 characters and SHALL render it as plain text.
