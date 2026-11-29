@@ -9,6 +9,7 @@ import {
   formatTime,
   applyDurations,
 } from './timer.js';
+import { watchAway } from './visibility.js';
 import { loadDurations, saveDurations, loadCounts, saveCounts, parseDurations } from './settings.js';
 
 const storage = window.localStorage;
@@ -122,6 +123,14 @@ setInterval(() => update(tick(state, durations, Date.now())), 250);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) update(tick(state, durations, Date.now()));
 });
+
+// Away signal. The pocong module (task 5) will consume this; for now it is exposed for CSS and debugging.
+const presence = watchAway({
+  onChange: (away) => {
+    document.body.dataset.away = String(away);
+  },
+});
+document.body.dataset.away = String(presence.isAway());
 
 fillForm();
 render();
