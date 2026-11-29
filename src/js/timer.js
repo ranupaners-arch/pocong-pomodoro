@@ -3,6 +3,7 @@
 
 export const DEFAULT_DURATIONS = { focus: 25, shortBreak: 5, longBreak: 15 }; // minutes
 export const FOCUS_BEFORE_LONG_BREAK = 4;
+export const CYCLE_SLOTS = FOCUS_BEFORE_LONG_BREAK; // three ties (head, neck, feet) and the shroud itself
 
 const toMs = (minutes) => Math.round(minutes * 60_000);
 
@@ -94,4 +95,11 @@ export function formatTime(ms) {
   const m = Math.floor(totalSeconds / 60);
   const s = totalSeconds % 60;
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+// How many of the cycle's ties are undone, 0..CYCLE_SLOTS. Each successful focus undoes one.
+// The fourth frees the shroud and opens the long break, which is when the streak resets.
+// A disturbed session never changes this.
+export function cycleProgress(state) {
+  return state.phase === 'longBreak' ? CYCLE_SLOTS : state.successStreak;
 }

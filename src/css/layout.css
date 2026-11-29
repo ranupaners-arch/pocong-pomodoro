@@ -44,6 +44,75 @@
   color: var(--accent);
 }
 
+/* Tali pocong: one tie undone per successful focus. */
+.ties {
+  text-align: center;
+}
+
+.ties__title {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.ties__list {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ties__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.ties__knot {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--accent); /* tied: a closed, solid knot */
+  background: var(--bg-elevated);
+}
+
+.ties__knot::after {
+  content: "";
+  position: absolute;
+  inset: 3px 5px;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.ties__item.is-untied {
+  color: var(--text);
+}
+
+.ties__item.is-untied .ties__knot {
+  border-style: dashed; /* untied: the loop is open */
+  border-color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.ties__item.is-untied .ties__knot::after {
+  display: none;
+}
+
+.ties__caption {
+  margin-top: 0.5rem;
+  min-height: 1.5em;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
 .timer {
   text-align: center;
   padding: 1.5rem var(--space);

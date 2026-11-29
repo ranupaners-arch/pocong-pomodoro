@@ -9,6 +9,8 @@ import {
   formatTime,
   applyDurations,
   markDisturbed,
+  cycleProgress,
+  CYCLE_SLOTS,
 } from './timer.js';
 import { createAudio } from './audio.js';
 import { normalizeIntention } from './intention.js';
@@ -36,6 +38,8 @@ const el = {
   timer: document.getElementById('timer'),
   scare: document.getElementById('scare'),
   intention: document.getElementById('intention'),
+  ties: document.querySelectorAll('.ties__item'),
+  tiesCaption: document.getElementById('ties-caption'),
 };
 const audio = createAudio();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -50,7 +54,11 @@ const focusRunning = (s) => s.status === 'running' && s.phase === 'focus';
 
 function statusText(s) {
   if (s.status === 'disturbed') return 'Pocong sudah sampai. Sesi terganggu.';
-  if (s.event === 'focusCompleted') return 'Sesi selesai. Pocong pulang. Istirahat dulu.';
+  if (s.event === 'focusCompleted') {
+    return s.phase === 'longBreak'
+      ? 'Ikatan terakhir terlepas. Pocong tenang. Istirahat panjang.'
+      : 'Satu ikatan terlepas. Istirahat dulu.';
+  }
   if (s.event === 'breakEnded') return 'Istirahat selesai. Siap fokus lagi?';
   if (s.status === 'paused') return 'Dijeda.';
   if (focusRunning(s) && presence.isAway() && pocong.direction === 'approach') {
@@ -71,12 +79,24 @@ function primaryLabel(s) {
   return 'Mulai';
 }
 
+function renderTies() {
+  const undone = cycleProgress(state);
+  el.ties.forEach((item, i) => {
+    const untied = i < undone;
+    item.classList.toggle('is-untied', untied);
+    item.querySelector('.ties__state').textContent = untied ? ' (terlepas)' : ' (terikat)';
+  });
+  el.tiesCaption.textContent =
+    undone === CYCLE_SLOTS ? 'Semua ikatan terlepas. Pocong tenang.' : `${undone} dari ${CYCLE_SLOTS} ikatan terlepas.`;
+}
+
 function render() {
   const time = formatTime(state.remainingMs);
   el.digits.textContent = time;
   el.status.textContent = statusText(state);
   el.primary.textContent = primaryLabel(state);
   el.phaseLabel.textContent = state.status === 'disturbed' ? 'Terganggu' : PHASE_LABEL[state.phase];
+  renderTies();
   el.timer.classList.toggle('is-disturbed', state.status === 'disturbed');
   // Editable only when no session is in progress (a disturbed task can be retried as is).
   el.intention.disabled = state.status === 'running' || state.status === 'paused';
