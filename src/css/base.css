@@ -1,0 +1,66 @@
+/* Theme tokens and base typography. Dark, readable, one accent palette. */
+:root {
+  --bg: #0a0e11;
+  --bg-elevated: #121a1f;
+  --border: #2a363d;
+  --text: #ece6d6;      /* kain kafan */
+  --text-muted: #a9a898;
+  --accent: #c9a24b;    /* emas tua */
+  --danger: #ec7a86;    /* terganggu */
+  --focus-ring: #f2d98a;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-digits: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  --radius: 12px;
+  --space: 1rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #17242b 0%, transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: #000;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 0;
+}

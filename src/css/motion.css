@@ -1,0 +1,23 @@
+/* Motion rules. Keep animations gentle; respect reduced motion. */
+/* --proximity is updated every frame by pocong.js, so .stage needs no transform transition. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Arrival is shown as a plain text card: no zoom or shake. JS hides it after a short delay. */
+  .scare.is-playing,
+  .scare.is-playing .scare__pocong {
+    animation: none !important;
+  }
+
+  .scare__pocong {
+    display: none;
+  }
+}

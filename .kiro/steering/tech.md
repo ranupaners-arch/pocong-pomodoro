@@ -14,7 +14,9 @@ This is the default, not a hard lock. If the owner changes direction in Kiro (fo
 - **State and settings:** `localStorage` only
 - **Tab / window leave detection:** Page Visibility API (`visibilitychange` / `document.hidden`). Also listen to `window` `blur` / `focus` so leaving the window without hiding the tab still counts
 - **Motion:** CSS (and SVG if useful). A canvas is allowed if it stays maintainable; do not add a heavy game engine
-- **Sound:** short static audio file or Web Audio sting, triggered only after a user gesture
+- **Sound:** synthesized Web Audio sting by default (a short static audio file is the fallback), triggered only after a user gesture
+- **Fonts:** self-hosted with an OFL license; no third-party CDN at runtime
+- **Tests:** `node --test` for pure logic (timer, settings, proximity math); no test dependency
 - **Hosting:** static (GitHub Pages or equivalent). No server-side rendering required
 
 ## Constraints

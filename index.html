@@ -1,19 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Timer Pomodoro bertema pocong. Tetap di halaman, atau pocong mendekat." />
     <title>Pocong Pomodoro</title>
-    <!--
-      PLACEHOLDER ONLY — do not treat this as the finished app.
-      Implement the UI, timer, and pocong behavior in Kiro by following:
-        .kiro/specs/pocong-pomodoro/requirements.md
-        .kiro/specs/pocong-pomodoro/design.md
-        .kiro/specs/pocong-pomodoro/tasks.md
-        .kiro/steering/
-    -->
+    <link rel="icon" href="src/assets/pocong.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/css/base.css" />
+    <link rel="stylesheet" href="src/css/layout.css" />
+    <link rel="stylesheet" href="src/css/pocong.css" />
+    <link rel="stylesheet" href="src/css/motion.css" />
   </head>
   <body>
-    <!-- Intentionally empty. Build the app in Kiro from the spec. -->
+    <a class="skip-link" href="#timer">Lewati ke timer</a>
+
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">Pocong Pomodoro</h1>
+        <p class="app__tagline">Tetap di halaman. Jangan biarkan pocong mendekat.</p>
+      </header>
+
+      <nav class="phases" aria-label="Fase sesi">
+        <span class="phases__item is-current" data-phase="focus" aria-current="true">Fokus</span>
+        <span class="phases__item" data-phase="shortBreak">Istirahat</span>
+        <span class="phases__item" data-phase="longBreak">Istirahat panjang</span>
+      </nav>
+
+      <section class="timer" id="timer" aria-labelledby="phase-label">
+        <p class="timer__phase" id="phase-label">Fokus</p>
+        <p class="timer__digits" id="digits" role="timer" aria-live="off">25:00</p>
+        <p class="timer__status" id="status" role="status">Siap fokus? Tekan Mulai.</p>
+
+        <label class="intention" for="intention">
+          <span class="intention__label">Niat</span>
+          <input id="intention" class="intention__input" type="text" maxlength="80" autocomplete="off"
+                 placeholder="Apa yang mau kamu selesaikan? (boleh kosong)" />
+        </label>
+
+        <div class="controls">
+          <button type="button" class="btn btn--primary" id="btn-primary">Mulai</button>
+          <button type="button" class="btn" id="btn-reset">Reset</button>
+        </div>
+      </section>
+
+      <section class="counts" aria-label="Hitungan sesi">
+        <p class="counts__item">
+          <span class="counts__label">Berhasil</span>
+          <span class="counts__value" data-count="successful">0</span>
+        </p>
+        <p class="counts__item counts__item--disturbed">
+          <span class="counts__label">Terganggu</span>
+          <span class="counts__value" data-count="disturbed">0</span>
+        </p>
+      </section>
+
+      <details class="settings">
+        <summary>Pengaturan durasi</summary>
+        <form class="settings__form" id="settings-form" novalidate>
+          <label class="field">
+            <span>Fokus (menit)</span>
+            <input type="number" name="focus" inputmode="numeric" min="1" max="180" value="25" />
+          </label>
+          <label class="field">
+            <span>Istirahat pendek (menit)</span>
+            <input type="number" name="shortBreak" inputmode="numeric" min="1" max="180" value="5" />
+          </label>
+          <label class="field">
+            <span>Istirahat panjang (menit)</span>
+            <input type="number" name="longBreak" inputmode="numeric" min="1" max="180" value="15" />
+          </label>
+          <p class="settings__message" id="settings-message" role="status"></p>
+          <div class="settings__actions">
+            <button type="submit" class="btn">Simpan</button>
+            <button type="button" class="btn btn--ghost" id="btn-reset-counts">Reset hitungan</button>
+          </div>
+        </form>
+      </details>
+    </main>
+
+    <div class="stage" aria-hidden="true">
+      <img class="pocong" src="src/assets/pocong.svg" alt="" width="120" height="240" />
+    </div>
+
+    <div class="scare" id="scare" role="alert" hidden>
+      <img class="scare__pocong" src="src/assets/pocong-face.svg" alt="" width="200" height="260" />
+      <p class="scare__text">Pocong sudah sampai.<br />Sesi terganggu.</p>
+    </div>
+
+    <script type="module" src="src/js/main.js"></script>
   </body>
 </html>

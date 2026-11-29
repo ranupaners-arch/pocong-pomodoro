@@ -1,0 +1,226 @@
+/* Page layout. Mobile-first; the pocong stage never covers the controls. */
+.app {
+  width: min(100%, 32rem);
+  margin: 0 auto;
+  padding: 1.5rem var(--space) 14rem; /* bottom space keeps content clear of the pocong */
+  display: grid;
+  gap: 1.5rem;
+}
+
+.app__header {
+  text-align: center;
+}
+
+.app__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 8vw, 2.75rem);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  text-shadow: 0 0 18px rgba(201, 162, 75, 0.25);
+}
+
+.app__tagline {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+}
+
+.phases {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.phases__item {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.phases__item.is-current {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.timer {
+  text-align: center;
+  padding: 1.5rem var(--space);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.timer.is-disturbed {
+  border-color: var(--danger);
+}
+
+.timer.is-disturbed .timer__phase {
+  color: var(--danger);
+}
+
+.timer__phase {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.875rem;
+}
+
+.timer__digits {
+  font-family: var(--font-digits);
+  font-size: clamp(3.5rem, 22vw, 6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  margin: 0.5rem 0;
+}
+
+.timer__status {
+  color: var(--text-muted);
+  min-height: 1.5em;
+}
+
+.intention {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  text-align: left;
+}
+
+.intention__label {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.intention__input {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.intention__input:disabled {
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.6rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1405;
+  min-width: 8rem;
+}
+
+.btn--ghost {
+  color: var(--text-muted);
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.counts__item {
+  display: grid;
+  text-align: center;
+  padding: 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.counts__label {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.counts__value {
+  font-family: var(--font-digits);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.counts__item--disturbed .counts__value {
+  color: var(--danger);
+}
+
+.settings {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem var(--space);
+}
+
+.settings summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.settings__form {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field input {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.settings__message {
+  min-height: 1.5em;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.settings__message[data-kind="ok"] {
+  color: var(--accent);
+}
+
+.settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
