@@ -1,4 +1,4 @@
-// Wires the UI to the timer engine and settings. Later tasks add visibility and the pocong.
+// Wires the UI to the timer, settings, away signal, and pocong. The scare comes in a later task.
 import {
   createState,
   start,
@@ -10,6 +10,7 @@ import {
   applyDurations,
 } from './timer.js';
 import { watchAway } from './visibility.js';
+import { createPocong, resetPocong, advance, setDirection, directionFor, quantize } from './pocong.js';
 import { loadDurations, saveDurations, loadCounts, saveCounts, parseDurations } from './settings.js';
 
 const storage = window.localStorage;
@@ -28,16 +29,25 @@ const el = {
   form: document.getElementById('settings-form'),
   message: document.getElementById('settings-message'),
   resetCounts: document.getElementById('btn-reset-counts'),
+  stage: document.querySelector('.stage'),
 };
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const PHASE_LABEL = { focus: 'Fokus', shortBreak: 'Istirahat', longBreak: 'Istirahat panjang' };
 
 let state = createState(durations);
+let pocong = createPocong(Date.now());
+
+const focusRunning = (s) => s.status === 'running' && s.phase === 'focus';
 
 function statusText(s) {
   if (s.event === 'focusCompleted') return 'Sesi selesai. Pocong pulang. Istirahat dulu.';
   if (s.event === 'breakEnded') return 'Istirahat selesai. Siap fokus lagi?';
   if (s.status === 'paused') return 'Dijeda.';
+  if (focusRunning(s) && presence.isAway() && pocong.direction === 'approach') {
+    return 'Kamu pergi... pocong mulai mendekat.';
+  }
+  if (focusRunning(s) && pocong.proximity > 0) return 'Kamu kembali. Pocong mundur.';
   if (s.status === 'running') {
     return s.phase === 'focus' ? 'Fokus. Pocong menunggu di sudut.' : 'Istirahat dulu. Pocong tidak ikut.';
   }
@@ -64,7 +74,19 @@ function render() {
     if (current) item.setAttribute('aria-current', 'true');
     else item.removeAttribute('aria-current');
   });
-  document.title = state.status === 'stopped' ? 'Pocong Pomodoro' : `${time} · ${PHASE_LABEL[state.phase]}`;
+  if (focusRunning(state) && presence.isAway()) document.title = `Pocong mendekat! · ${time}`;
+  else document.title = state.status === 'stopped' ? 'Pocong Pomodoro' : `${time} · ${PHASE_LABEL[state.phase]}`;
+}
+
+// Direction depends on timer state and the away signal; call this whenever either changes.
+function syncPocong(now = Date.now()) {
+  pocong = setDirection(pocong, directionFor(state, presence.isAway()), now);
+}
+
+function paintPocong() {
+  const value = reducedMotion.matches ? quantize(pocong.proximity) : pocong.proximity;
+  el.stage.style.setProperty('--proximity', value.toFixed(3));
+  el.stage.dataset.moving = pocong.direction === 'approach' && pocong.proximity < 1 && pocong.graceLeftMs === 0 ? 'approach' : 'none';
 }
 
 function update(next) {
@@ -74,6 +96,7 @@ function update(next) {
     saveCounts(storage, counts);
   }
   state = next;
+  syncPocong();
   render();
 }
 
@@ -113,24 +136,47 @@ el.primary.addEventListener('click', () => {
   const now = Date.now();
   if (state.status === 'running') update(pause(state, now));
   else if (state.status === 'paused') update(resume(state, now));
-  else update(start(state, durations, now));
+  else {
+    pocong = resetPocong(now); // a new session always starts with the pocong at rest
+    paintPocong();
+    update(start(state, durations, now));
+  }
 });
 
-el.reset.addEventListener('click', () => update(reset(state, durations)));
+el.reset.addEventListener('click', () => {
+  pocong = resetPocong(Date.now());
+  paintPocong();
+  update(reset(state, durations));
+});
 
 // The tick only reads the end timestamp, so a throttled interval cannot drift the clock.
-setInterval(() => update(tick(state, durations, Date.now())), 250);
+setInterval(() => {
+  const now = Date.now();
+  pocong = advance(pocong, now);
+  paintPocong(); // rAF is paused in hidden tabs; this keeps the value current
+  update(tick(state, durations, now));
+}, 250);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) update(tick(state, durations, Date.now()));
 });
 
 // Away signal. The pocong module (task 5) will consume this; for now it is exposed for CSS and debugging.
 const presence = watchAway({
-  onChange: (away) => {
+  onChange: (away, now) => {
     document.body.dataset.away = String(away);
+    syncPocong(now);
+    render();
   },
 });
 document.body.dataset.away = String(presence.isAway());
 
+function frame() {
+  pocong = advance(pocong, Date.now());
+  paintPocong();
+  requestAnimationFrame(frame);
+}
+
 fillForm();
+syncPocong();
 render();
+requestAnimationFrame(frame);

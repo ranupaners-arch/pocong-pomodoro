@@ -1,7 +1,5 @@
 /* Motion rules. Keep animations gentle; respect reduced motion. */
-.stage {
-  transition: transform 0.6s ease-out;
-}
+/* --proximity is updated every frame by pocong.js, so .stage needs no transform transition. */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -11,5 +9,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .stage[data-moving="approach"] .pocong {
+    animation: none;
   }
 }
