@@ -1,0 +1,21 @@
+/* Pocong stage: fixed corner, ignores pointer events so it never blocks controls.
+   --proximity (0..1) will be set by pocong.js in a later task. */
+.stage {
+  --proximity: 0;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: clamp(5rem, 24vw, 8rem);
+  pointer-events: none;
+  z-index: 1;
+  transform-origin: bottom right;
+  transform: translate(calc(var(--proximity) * -30vw), calc(var(--proximity) * -10vh))
+    scale(calc(1 + var(--proximity) * 1.5));
+  filter: drop-shadow(0 0 12px rgba(236, 230, 214, 0.18));
+}
+
+.pocong {
+  display: block;
+  width: 100%;
+  height: auto;
+}

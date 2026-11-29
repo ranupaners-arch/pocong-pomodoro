@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 240" role="img" aria-label="Pocong">
+  <title>Pocong</title>
+  <!-- Shrouded figure: tied at head, neck, and feet -->
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfc8b4"/>
+      <stop offset=".5" stop-color="#f1ecdc"/>
+      <stop offset="1" stop-color="#b9b19a"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="232" rx="34" ry="6" fill="#000" opacity=".45"/>
+  <path d="M60 4 C74 4 84 14 84 30 C84 40 80 46 78 52 C96 62 104 90 104 130 C104 180 96 214 90 226 C80 232 40 232 30 226 C24 214 16 180 16 130 C16 90 24 62 42 52 C40 46 36 40 36 30 C36 14 46 4 60 4 Z" fill="url(#cloth)" stroke="#6f6a58" stroke-width="2"/>
+  <!-- ties -->
+  <path d="M40 8 Q60 -2 80 8" fill="none" stroke="#6f6a58" stroke-width="3"/>
+  <path d="M40 54 Q60 62 80 54" fill="none" stroke="#6f6a58" stroke-width="3"/>
+  <path d="M32 222 Q60 230 88 222" fill="none" stroke="#6f6a58" stroke-width="3"/>
+  <!-- face -->
+  <ellipse cx="49" cy="30" rx="5" ry="7" fill="#0b0f12"/>
+  <ellipse cx="71" cy="30" rx="5" ry="7" fill="#0b0f12"/>
+  <ellipse cx="60" cy="43" rx="3" ry="4" fill="#0b0f12" opacity=".7"/>
+  <!-- cloth folds -->
+  <path d="M60 70 C58 120 62 170 60 220" fill="none" stroke="#6f6a58" stroke-width="1.5" opacity=".5"/>
+  <path d="M40 90 C38 140 42 190 40 224" fill="none" stroke="#6f6a58" stroke-width="1.5" opacity=".35"/>
+  <path d="M80 90 C82 140 78 190 80 224" fill="none" stroke="#6f6a58" stroke-width="1.5" opacity=".35"/>
+</svg>
